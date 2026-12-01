@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>筑境 · 个性化中国传统建筑与文化景观推荐平台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-paper: #F7F4EE;
+      --bg-card: #FFFFFF;
+      --ink-primary: #1E242B;
+      --ink-muted: #5A6570;
+      --cinnabar: #B83B2A;
+      --cinnabar-dark: #932C1E;
+      --celadon: #2C4A52;
+      --gold: #B08846;
+      --border-soft: #E5DFD3;
+    }
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-serif-cn {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+    }
+    .paper-pattern {
+      background-image: radial-gradient(rgba(44, 74, 82, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .nav-btn.active {
+      color: var(--cinnabar);
+      border-bottom: 2px solid var(--cinnabar);
+      font-weight: 600;
+    }
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card:hover {
+      border-color: var(--celadon);
+      background-color: #FAF8F3;
+    }
+    .option-card.selected {
+      border-color: var(--cinnabar);
+      background-color: #FDF5F3;
+      box-shadow: 0 2px 10px rgba(184, 59, 42, 0.08);
+    }
+    #china-map {
+      height: 430px;
+      width: 100%;
+      border-radius: 0.75rem;
+      z-index: 1;
+    }
+    .toast-enter {
+      animation: fadeUp 0.25s ease forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col paper-pattern">
+
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-30 bg-[#F7F4EE]/95 backdrop-blur border-b border-[#E5DFD3]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button id="brand-btn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-[#2C4A52] text-[#F7F4EE] flex items-center justify-center font-serif-cn text-lg font-bold shadow-sm">
+          筑
+        </div>
+        <div>
+          <div class="font-serif-cn text-lg font-bold tracking-wide text-[#1E242B] leading-tight">筑境</div>
+          <div class="text-[11px] text-[#5A6570] hidden sm:block">从性格探索中国传统建筑</div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1 sm:gap-5 text-sm overflow-x-auto">
+        <button type="button" data-view="home" class="nav-btn active px-2 py-5 whitespace-nowrap text-[#5A6570] hover:text-[#1E242B]">首页</button>
+        <button type="button" data-view="quiz" class="nav-btn px-2 py-5 whitespace-nowrap text-[#5A6570] hover:text-[#1E242B]">场景测试</button>
+        <button type="button" data-view="result" class="nav-btn px-2 py-5 whitespace-nowrap text-[#5A6570] hover:text-[#1E242B]">推荐结果</button>
+        <button type="button" data-view="map" class="nav-btn px-2 py-5 whitespace-nowrap text-[#5A6570] hover:text-[#1E242B]">全国地图</button>
+        <button type="button" data-view="explore" class="nav-btn px-2 py-5 whitespace-nowrap text-[#5A6570] hover:text-[#1E242B]">
+          建筑库 <span id="fav-badge" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-[#E5DFD3] text-[#2C4A52]">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- 视图 1：首页 -->
+    <section id="view-home" class="space-y-10">
+      <div class="bg-white rounded-2xl border border-[#E5DFD3] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-64 h-64 bg-gradient-to-bl from-[#2C4A52]/10 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="max-w-2xl relative z-10 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF5F3] border border-[#F0D3CE] text-[#B83B2A] text-xs font-medium">
+            <span>MVP 原型 · 规则标签可解释推荐</span>
+          </div>
+          <h1 class="font-serif-cn text-3xl sm:text-4xl font-bold text-[#1E242B] leading-snug">
+            循着你的性格与空间直觉，<br />遇见一座与你共鸣的中国古建筑
+          </h1>
+          <p class="text-[#5A6570] text-sm sm:text-base leading-relaxed">
+            不必背诵枯燥的景点清单。通过 25 道场景化问答，分析你的性格倾向、环境偏好、空间直觉与传统风水格局偏好，从全国代表性古建筑中为你匹配契合之地，并呈现清晰的风水结构与标签匹配解读。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="start-quiz-btn" type="button" class="px-6 py-3 rounded-xl bg-[#B83B2A] hover:bg-[#932C1E] text-white font-medium text-sm sm:text-base shadow-sm transition flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>开始性格与空间测试</span>
+            </button>
+            <button id="quick-demo-btn" type="button" class="px-5 py-3 rounded-xl bg-[#2C4A52] hover:bg-[#1F353B] text-white font-medium text-sm transition flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>快速演示（自动作答）</span>
+            </button>
+            <button id="go-explore-btn" type="button" class="px-5 py-3 rounded-xl bg-white hover:bg-[#FAF8F3] text-[#1E242B] border border-[#D8D0C0] font-medium text-sm transition">
+              直接浏览建筑库
+            </button>
+          </div>
+          <div class="pt-3 border-t border-[#EFEAE0]">
+            <div class="text-xs text-[#5A6570] mb-2 flex items-center gap-1.5">
+              <i data-lucide="presentation" class="w-3.5 h-3.5 text-[#B83B2A]"></i>
+              <span>小组汇报一键演示（点击直接模拟对应性格完成 25 题并出结果）：</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-preset="jiangnan" class="preset-demo-btn px-3 py-1.5 rounded-lg bg-[#EDF3F4] hover:bg-[#DDE9EB] text-[#2C4A52] text-xs font-medium transition">
+                预设① 江南隐逸文人型
+              </button>
+              <button type="button" data-preset="imperial" class="preset-demo-btn px-3 py-1.5 rounded-lg bg-[#FDF5F3] hover:bg-[#F7E3DE] text-[#B83B2A] text-xs font-medium transition">
+                预设② 北方礼制秩序型
+              </button>
+              <button type="button" data-preset="explorer" class="preset-demo-btn px-3 py-1.5 rounded-lg bg-[#FAF3E6] hover:bg-[#F2E4C9] text-[#8E6524] text-xs font-medium transition">
+                预设③ 奇险登临探索型
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心闭环步骤 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
+          <div class="text-xs font-semibold text-[#B83B2A]">01 · 场景化答题</div>
+          <h3 class="font-semibold text-[#1E242B]">6 大维度偏好采集</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">覆盖性格、自然环境、空间感受、氛围、文化兴趣与旅行方式，避免枯燥直问。</p>
+        </div>
+        <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
+          <div class="text-xs font-semibold text-[#2C4A52]">02 · 画像构建</div>
+          <h3 class="font-semibold text-[#1E242B]">标签权重 + 五行趣味</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">生成清晰的用户偏好画像与五维雷达图，辅以金木水火土空间文化趣味解读。</p>
+        </div>
+        <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
+          <div class="text-xs font-semibold text-[#B08846]">03 · 规则匹配</div>
+          <h3 class="font-semibold text-[#1E242B]">可解释的建筑推荐</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">透明展示命中的偏好标签与匹配原因，区分程序匹配度与科学心理诊断。</p>
+        </div>
+        <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
+          <div class="text-xs font-semibold text-[#2C4A52]">04 · 地图与探索</div>
+          <h3 class="font-semibold text-[#1E242B]">全国分布与收藏</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">在交互式地图上查看推荐建筑地理分布，支持换一批、反向探索与收藏。</p>
+        </div>
+      </div>
+
+      <!-- 覆盖五大建筑类型 -->
+      <div class="bg-white rounded-2xl border border-[#E5DFD3] p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="font-serif-cn text-xl font-bold text-[#1E242B]">完整收录五大类 · 30 处代表性中国传统建筑</h2>
+          <span class="text-xs text-[#5A6570]">每处均配核验地理坐标与专属传统风水选址分析</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-sm">
+          <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7]">
+            <div class="font-semibold text-[#2C4A52]">寺庙与宗教建筑 (6)</div>
+            <div class="text-xs text-[#5A6570] mt-1">灵隐寺 · 佛光寺 · 少林寺等</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7]">
+            <div class="font-semibold text-[#2C4A52]">古塔与楼阁 (6)</div>
+            <div class="text-xs text-[#5A6570] mt-1">大雁塔 · 应县木塔 · 滕王阁等</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7]">
+            <div class="font-semibold text-[#2C4A52]">园林与庭院建筑 (6)</div>
+            <div class="text-xs text-[#5A6570] mt-1">拙政园 · 留园 · 避暑山庄等</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7]">
+            <div class="font-semibold text-[#2C4A52]">古城与传统街区 (6)</div>
+            <div class="text-xs text-[#5A6570] mt-1">平遥 · 丽江 · 福建土楼等</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7] col-span-2 sm:col-span-1">
+            <div class="font-semibold text-[#2C4A52]">特殊历史建筑 (6)</div>
+            <div class="text-xs text-[#5A6570] mt-1">故宫 · 天坛 · 长城 · 孔庙等</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 2：场景化答题 -->
+    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD3] p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex items-center justify-between text-xs text-[#5A6570]">
+          <span id="quiz-dimension" class="px-2.5 py-1 rounded-full bg-[#EDF3F4] text-[#2C4A52] font-medium">维度</span>
+          <span id="quiz-progress-text" class="font-medium">第 1 / 25 题</span>
+        </div>
+
+        <div class="w-full h-2 bg-[#ECE7DC] rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-[#B83B2A] transition-all duration-300" style="width: 8%;"></div>
+        </div>
+
+        <div class="space-y-2">
+          <h2 id="quiz-question" class="font-serif-cn text-xl sm:text-2xl font-bold text-[#1E242B] leading-snug"></h2>
+          <p id="quiz-hint" class="text-xs text-[#5A6570]"></p>
+        </div>
+
+        <div id="quiz-options" class="space-y-3"></div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-[#ECE7DC]">
+          <button id="prev-q-btn" type="button" class="px-4 py-2 rounded-lg border border-[#D8D0C0] text-sm text-[#5A6570] hover:bg-[#FAF8F3] disabled:opacity-40 disabled:cursor-not-allowed">
+            上一题
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="next-q-btn" type="button" class="px-5 py-2 rounded-lg bg-[#2C4A52] hover:bg-[#1F353B] text-white text-sm font-medium transition">
+              下一题
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-xs text-[#5A6570]">
+        说明：本测试基于标签规则与传统建筑堪舆/五行文化框架，仅用于建筑美学、选址格局与旅行探索参考，不构成科学心理或风水诊断。
+      </p>
+    </section>
+
+    <!-- 视图 3：画像与推荐结果 -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- 未完成测试提示 -->
+      <div id="result-empty" class="hidden bg-white rounded-2xl border border-[#E5DFD3] p-10 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-[#FDF5F3] text-[#B83B2A] mx-auto flex items-center justify-center">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <h2 class="font-serif-cn text-xl font-bold">尚未生成你的性格与空间画像</h2>
+        <p class="text-sm text-[#5A6570]">完成 25 道场景选择题，即可查看你的性格画像、契合风水格局与专属建筑推荐。</p>
+        <button id="empty-start-btn" type="button" class="px-6 py-2.5 rounded-xl bg-[#B83B2A] text-white text-sm font-medium hover:bg-[#932C1E]">
+          去完成测试
+        </button>
+      </div>
+
+      <!-- 结果主体 -->
+      <div id="result-content" class="space-y-6">
+        <!-- 用户画像 + 雷达图 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-[#E5DFD3] p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#B83B2A]">你的空间性格画像</span>
+                <span id="wuxing-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-[#FAF3E6] text-[#8E6524] border border-[#EBD8B5]"></span>
+              </div>
+              <h2 id="persona-title" class="font-serif-cn text-2xl sm:text-3xl font-bold text-[#1E242B]"></h2>
+              <p id="persona-desc" class="text-sm text-[#5A6570] leading-relaxed"></p>
+              <div id="fengshui-persona-box" class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#E5DFD3] space-y-1.5">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <span class="text-xs font-semibold text-[#2C4A52]" id="fengshui-pattern-title">契合风水格局</span>
+                  <span class="text-[11px] text-[#8E6524] bg-[#FAF3E6] px-2 py-0.5 rounded-full border border-[#EBD8B5]" id="fengshui-keywords"></span>
+                </div>
+                <p id="fengshui-pattern-desc" class="text-xs text-[#5A6570] leading-relaxed"></p>
+              </div>
+              <div id="persona-tags" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <div class="pt-4 border-t border-[#ECE7DC] flex flex-wrap items-center gap-2">
+              <button id="download-poster-btn" type="button" class="px-4 py-2 rounded-lg bg-[#B83B2A] hover:bg-[#932C1E] text-white text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>保存古风结果海报</span>
+              </button>
+              <button id="share-result-btn" type="button" class="px-3.5 py-2 rounded-lg bg-[#2C4A52] hover:bg-[#1F353B] text-white text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span>复制分享卡片文案</span>
+              </button>
+              <button id="toggle-algo-btn" type="button" class="px-3.5 py-2 rounded-lg bg-[#FAF8F3] border border-[#D8D0C0] hover:bg-[#EFE9DC] text-[#2C4A52] text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                <i data-lucide="sliders" class="w-4 h-4"></i>
+                <span>透视匹配算法</span>
+              </button>
+              <button id="view-on-map-btn" type="button" class="px-3.5 py-2 rounded-lg bg-white border border-[#D8D0C0] hover:bg-[#FAF8F3] text-[#1E242B] text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span>在地图上查看分布</span>
+              </button>
+              <button id="retake-quiz-btn" type="button" class="px-3.5 py-2 rounded-lg bg-white border border-[#D8D0C0] hover:bg-[#FAF8F3] text-[#5A6570] text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>重新测试</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5DFD3] p-5 shadow-sm flex flex-col">
+            <div class="text-xs font-semibold text-[#2C4A52] mb-2">五维空间偏好分布</div>
+            <div class="relative h-56 w-full">
+              <canvas id="radar-chart"></canvas>
+            </div>
+            <div class="text-[11px] text-[#5A6570] mt-2 text-center">
+              * 依据答题标签权重计算，五行解读仅作文化趣味参考
+            </div>
+          </div>
+        </div>
+
+        <!-- 算法可解释性透视面板（汇报答辩展示用） -->
+        <div id="algo-panel" class="hidden bg-white rounded-2xl border border-[#D4E0E2] p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="font-semibold text-sm sm:text-base text-[#2C4A52]">规则匹配算法透视（可解释性说明）</h3>
+              <p class="text-xs text-[#5A6570] mt-0.5">展示本次 25 题累计生成的用户标签权重，以及 Top 1 建筑的逐项命中打分明细</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-preset="jiangnan" class="preset-demo-btn px-2.5 py-1 rounded-md bg-[#EDF3F4] text-[#2C4A52] text-xs hover:bg-[#DDE9EB]">切至：江南隐逸</button>
+              <button type="button" data-preset="imperial" class="preset-demo-btn px-2.5 py-1 rounded-md bg-[#FDF5F3] text-[#B83B2A] text-xs hover:bg-[#F7E3DE]">切至：北方礼制</button>
+              <button type="button" data-preset="explorer" class="preset-demo-btn px-2.5 py-1 rounded-md bg-[#FAF3E6] text-[#8E6524] text-xs hover:bg-[#F2E4C9]">切至：奇险探索</button>
+            </div>
+          </div>
+          <div id="algo-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
+        </div>
+
+        <!-- 核心推荐 Top 1 -->
+        <div id="top-match-container"></div>
+
+        <!-- 更多候选推荐与换一组 -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h3 class="font-serif-cn text-xl font-bold text-[#1E242B]" id="batch-heading">为你精选的候选建筑</h3>
+              <p class="text-xs text-[#5A6570]">匹配度为程序设定的标签重合评分，并非科学准确率</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="swap-batch-btn" type="button" class="px-3.5 py-2 rounded-lg bg-white border border-[#D8D0C0] hover:bg-[#FAF8F3] text-xs sm:text-sm font-medium text-[#2C4A52] flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>换一组推荐</span>
+              </button>
+              <button id="explore-contrast-btn" type="button" class="px-3.5 py-2 rounded-lg bg-[#FAF8F3] border border-[#E5DFD3] hover:bg-[#EFE9DC] text-xs sm:text-sm font-medium text-[#5A6570]">
+                探索反差风格
+              </button>
+            </div>
+          </div>
+          <div id="candidate-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 4：全国建筑地图 -->
+    <section id="view-map" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-[#E5DFD3] p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="font-serif-cn text-xl font-bold text-[#1E242B]">全国代表性传统建筑分布图</h2>
+            <p class="text-xs text-[#5A6570] mt-0.5">朱砂红标记为当前测试 Top 3 推荐，黛青色为其余建筑；点击标记可查看详情。</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#B83B2A] inline-block"></span>核心推荐</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#2C4A52] inline-block"></span>全部建筑</span>
+          </div>
+        </div>
+        <div id="china-map"></div>
+      </div>
+    </section>
+
+    <!-- 视图 5：建筑库与收藏 -->
+    <section id="view-explore" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-[#E5DFD3] p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[220px] max-w-md">
+            <input id="explore-search" type="text" placeholder="搜索建筑名、省份、城市或风水格局（如：北京、背山面水、园林）" class="w-full pl-9 pr-3 py-2 rounded-xl border border-[#D8D0C0] text-xs sm:text-sm focus:outline-none focus:border-[#2C4A52]" />
+            <span class="absolute left-3 top-2.5 text-[#5A6570] pointer-events-none"><i data-lucide="search" class="w-4 h-4"></i></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="fengshui-filter" class="px-3 py-2 rounded-xl border border-[#D8D0C0] text-xs text-[#1E242B] bg-white focus:outline-none focus:border-[#2C4A52]">
+              <option value="全部">全部风水格局</option>
+              <option value="背山面水">背山面水</option>
+              <option value="藏风聚气">藏风聚气</option>
+              <option value="中轴明堂">中轴明堂</option>
+              <option value="曲水环抱">曲水环抱</option>
+              <option value="登高望气">登高望气</option>
+              <option value="围合安稳">围合安稳</option>
+            </select>
+            <button id="toggle-fav-filter" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[#D8D0C0] text-[#5A6570] hover:bg-[#FAF8F3] flex items-center gap-1.5">
+              <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+              <span>仅看我的收藏</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0EBE0]">
+          <div id="category-filters" class="flex flex-wrap gap-2"></div>
+          <span id="explore-count" class="text-xs text-[#5A6570]">共 30 处建筑</span>
+        </div>
+      </div>
+      <div id="explore-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- 建筑详情弹窗 -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-xl border border-[#E5DFD3]">
+      <div id="modal-banner" class="p-6 text-white relative">
+        <button id="close-modal-btn" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div id="modal-category" class="text-xs opacity-90 mb-1"></div>
+        <h3 id="modal-name" class="font-serif-cn text-2xl sm:text-3xl font-bold"></h3>
+        <div id="modal-location" class="text-xs sm:text-sm opacity-90 mt-1.5 flex items-center gap-1.5"></div>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm">
+        <div id="modal-reason-box" class="hidden p-4 rounded-xl bg-[#FDF5F3] border border-[#F0D3CE]">
+          <div class="text-xs font-semibold text-[#B83B2A] mb-1">匹配解释与推荐理由</div>
+          <p id="modal-reason" class="text-[#1E242B] leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7]">
+            <div class="text-xs text-[#5A6570]">年代与文保信息</div>
+            <div id="modal-era" class="font-medium text-[#1E242B] mt-1"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7]">
+            <div class="text-xs text-[#5A6570]">环境与五行趣味关联</div>
+            <div id="modal-env" class="font-medium text-[#1E242B] mt-1"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#F4F7F7] border border-[#D4E0E2] space-y-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-semibold text-[#2C4A52]">传统风水结构与选址形势</span>
+            <span id="modal-fs-pattern" class="text-xs font-medium text-[#B83B2A] bg-white px-2.5 py-0.5 rounded-full border border-[#F0D3CE]"></span>
+          </div>
+          <p id="modal-fs-siting" class="text-xs sm:text-sm text-[#1E242B] leading-relaxed"></p>
+          <p id="modal-fs-logic" class="text-xs text-[#5A6570] leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[#2C4A52]">建筑与空间特色</div>
+          <p id="modal-arch" class="text-[#5A6570] leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[#2C4A52]">历史与文化背景</div>
+          <p id="modal-culture" class="text-[#5A6570] leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[#2C4A52]">旅行体验参考</div>
+          <p id="modal-tip" class="text-[#5A6570] leading-relaxed"></p>
+        </div>
+
+        <div id="modal-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
+
+        <div class="pt-4 border-t border-[#ECE7DC] flex items-center justify-between gap-3">
+          <span id="modal-coords" class="text-xs text-[#5A6570]"></span>
+          <button id="modal-fav-btn" type="button" class="px-4 py-2 rounded-lg border text-xs sm:text-sm font-medium transition flex items-center gap-1.5"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#1E242B] text-white text-xs sm:text-sm shadow-lg toast-enter"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 场景化题库数据（12道精选示例，小组可直接按此结构扩充至 20-30 题）
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        dimension: "旅行场景 · 氛围偏好",
+        question: "假设你有一个完全自由的周末，你最愿意去哪里？",
+        hint: "凭第一直觉选择最能让你放松的场景",
+        options: [
+          { label: "A", text: "深山古树环绕的清幽古寺", tags: { 宁静: 2, 山地: 2, 森林: 2, 独处: 2, 佛教: 1, 木: 2 } },
+          { label: "B", text: "烟火气十足、灯笼高挂的古城街区", tags: { 热闹: 2, 城市: 1, 古城: 2, 民俗: 2, 社交: 2, 土: 2 } },
+          { label: "C", text: "临水而建、一步一景的江南园林或水村", tags: { 诗意: 2, 湖泊: 2, 曲折: 2, 宁静: 1, 水: 2, 沉浸: 1 } },
+          { label: "D", text: "登高远眺、视野开阔的高塔或山顶楼阁", tags: { 远眺: 2, 开放: 2, 探索: 1, 火: 2, 自由: 1 } }
+        ]
+      },
+      {
+        id: 2,
+        dimension: "环境偏好 · 自然基底",
+        question: "如果让你在一个地方静静待上一整天，你最偏爱哪种自然环境？",
+        hint: "自然环境决定建筑的选址气质",
+        options: [
+          { label: "A", text: "茂密山林与清冽泉溪", tags: { 山地: 2, 森林: 2, 木: 2, 宁静: 1 } },
+          { label: "B", text: "辽阔大漠、绝壁岩石与苍茫天地", tags: { 沙漠: 2, 山地: 1, 奇险: 2, 探索: 2, 金: 1, 土: 1 } },
+          { label: "C", text: "江河湖泊与烟雨倒影", tags: { 湖泊: 2, 河流: 2, 水: 2, 诗意: 1 } },
+          { label: "D", text: "历史厚重、肌理清晰的城市中轴与城垣", tags: { 城市: 2, 秩序: 2, 历史: 2, 金: 2 } }
+        ]
+      },
+      {
+        id: 3,
+        dimension: "空间感受 · 尺度与边界",
+        question: "步入一座建筑时，哪种空间感受最容易让你觉得“舒服”？",
+        hint: "反映你对空间尺度与秩序的潜意识偏好",
+        options: [
+          { label: "A", text: "边界明确、中轴对称、秩序清晰", tags: { 秩序: 2, 庄严: 2, 金: 2, 计划: 1 } },
+          { label: "B", text: "视野开阔、可以登高临风远眺", tags: { 开放: 2, 远眺: 2, 火: 2, 自由: 1 } },
+          { label: "C", text: "被自然温柔包围、曲径通幽、略有隐蔽感", tags: { 曲折: 2, 围合: 1, 宁静: 2, 水: 1, 木: 1 } },
+          { label: "D", text: "层层递进、充满岁月痕迹与故事感", tags: { 层次: 2, 历史: 2, 沉浸: 2, 土: 2 } }
+        ]
+      },
+      {
+        id: 4,
+        dimension: "行为倾向 · 性格与决策",
+        question: "当原定的旅行计划突然因为天气或人流被打乱时，你通常会怎么做？",
+        hint: "了解你的计划性与随性探索倾向",
+        options: [
+          { label: "A", text: "迅速查资料、重新规划一条井井有条的备选路线", tags: { 计划: 2, 秩序: 2, 金: 2 } },
+          { label: "B", text: "顺其自然，拐进旁边没去过的小巷随机探索", tags: { 探索: 2, 自由: 2, 曲折: 1, 火: 1 } },
+          { label: "C", text: "找一处安静的廊亭或茶室坐下来慢慢发呆", tags: { 独处: 2, 宁静: 2, 水: 2, 沉浸: 1 } },
+          { label: "D", text: "和同行伙伴商量，找个热闹有意思的地方一起逛", tags: { 社交: 2, 热闹: 2, 土: 1, 火: 1 } }
+        ]
+      },
+      {
+        id: 5,
+        dimension: "文化偏好 · 内容兴趣",
+        question: "参观古建筑时，你最容易被哪一类细节深深吸引？",
+        hint: "对应建筑数据库中的文化与结构标签",
+        options: [
+          { label: "A", text: "精妙的斗拱、纯木榫卯结构与营造技艺", tags: { 木构: 2, 秩序: 1, 塔: 1, 金: 2, 探索: 1 } },
+          { label: "B", text: "壁画造像、禅意碑刻与宗教精神氛围", tags: { 佛教: 2, 道教: 1, 庄严: 2, 沉浸: 2 } },
+          { label: "C", text: "文人题咏、借景构图与诗词意境", tags: { 人文: 2, 诗意: 2, 园林: 2, 水: 2 } },
+          { label: "D", text: "市井街巷、宗族民居与鲜活的地方民俗", tags: { 民俗: 2, 古城: 1, 古村落: 2, 土: 2 } }
+        ]
+      },
+      {
+        id: 6,
+        dimension: "旅行方式 · 社交能量",
+        question: "以下哪种逛古建的方式，最能让你玩得尽兴？",
+        hint: "区分独处沉浸型与社交分享型体验",
+        options: [
+          { label: "A", text: "独自一人，戴上耳机或慢慢拍照记录光影", tags: { 独处: 2, 宁静: 2, 沉浸: 2, 水: 1 } },
+          { label: "B", text: "约上三两好友，边走边聊边打卡城市地标", tags: { 社交: 2, 热闹: 2, 开放: 1, 火: 2 } },
+          { label: "C", text: "跟着深度讲解或建筑图纸，系统梳理历史脉络", tags: { 计划: 2, 历史: 2, 秩序: 1, 金: 1 } },
+          { label: "D", text: "挑战小众险峻或冷门路线，收获独特视觉震撼", tags: { 探索: 2, 奇险: 2, 自由: 2, 火: 1 } }
+        ]
+      },
+      {
+        id: 7,
+        dimension: "视觉与材质 · 五行意象",
+        question: "如果用一种视觉质感代表你心中的理想空间，你会选哪一种？",
+        hint: "用于辅助生成五行空间趣味标签",
+        options: [
+          { label: "A", text: "朱墙黄瓦、气势恢宏、金碧庄重", tags: { 庄严: 2, 历史: 1, 金: 2, 火: 2 } },
+          { label: "B", text: "粉墙黛瓦、倒影婆娑、温润柔和", tags: { 诗意: 2, 湖泊: 1, 水: 2, 宁静: 1 } },
+          { label: "C", text: "古木参天、青苔石阶、生机盎然", tags: { 森林: 2, 木构: 1, 木: 2, 宁静: 1 } },
+          { label: "D", text: "夯土灰砖、厚重墙垣、踏实安稳", tags: { 围合: 2, 砖构: 2, 石构: 1, 土: 2 } }
+        ]
+      },
+      {
+        id: 8,
+        dimension: "空间体验 · 动线节奏",
+        question: "你更喜欢哪种游览动线带来的心理节奏？",
+        hint: "动线类型直接关联园林、宫殿与楼阁的体验差异",
+        options: [
+          { label: "A", text: "中轴展开，层层推进，仪式感逐步拉满", tags: { 秩序: 2, 层次: 2, 庄严: 2, 金: 1 } },
+          { label: "B", text: "迂回曲折，柳暗花明，转角遇见新画面", tags: { 曲折: 2, 园林: 2, 诗意: 1, 水: 1 } },
+          { label: "C", text: "盘旋向上，步步登高，豁然开朗", tags: { 远眺: 2, 塔: 2, 楼阁: 2, 火: 2 } },
+          { label: "D", text: "街巷纵横，自由穿行，随时停下感受烟火", tags: { 自由: 2, 古城: 2, 民俗: 1, 土: 1 } }
+        ]
+      },
+      {
+        id: 9,
+        dimension: "性格倾向 · 情绪充电",
+        question: "当你感到压力大、需要“充电”时，哪个画面最能治愈你？",
+        hint: "捕捉你的内在情绪与空间共鸣点",
+        options: [
+          { label: "A", text: "雨打芭蕉或微风吹过水面，四周静谧无人声", tags: { 宁静: 2, 独处: 2, 水: 2, 湖泊: 1 } },
+          { label: "B", text: "站在高处俯瞰大江奔流或群山连绵", tags: { 开放: 2, 远眺: 2, 河流: 1, 火: 2 } },
+          { label: "C", text: "置身千年古刹或石窟前，感受人类文明的厚重", tags: { 沉浸: 2, 历史: 2, 佛教: 1, 土: 2 } },
+          { label: "D", text: "走进充满生活气息的老街，吃一碗热腾腾的地方小吃", tags: { 热闹: 2, 社交: 1, 民俗: 2, 土: 1 } }
+        ]
+      },
+      {
+        id: 10,
+        dimension: "建筑类型 · 第一眼心动",
+        question: "如果明天就能出发看一座建筑，以下哪句话最让你心动？",
+        hint: "直观匹配建筑核心原型",
+        options: [
+          { label: "A", text: "“全木无钉，历经近千年风雨仍巍然屹立”", tags: { 木构: 2, 塔: 2, 秩序: 1, 金: 2 } },
+          { label: "B", text: "“半壁悬空，嵌于绝壁之上，儒释道三教合一”", tags: { 奇险: 2, 山地: 2, 探索: 2, 道教: 1, 儒家: 1 } },
+          { label: "C", text: "“以水为脉，亭台错落，把山水浓缩进一座院子”", tags: { 园林: 2, 湖泊: 2, 诗意: 2, 水: 2 } },
+          { label: "D", text: "“完整城墙围合起明清市井与晋商传奇”", tags: { 古城: 2, 围合: 2, 历史: 2, 土: 2 } }
+        ]
+      },
+      {
+        id: 11,
+        dimension: "美学偏好 · 宏大与精微",
+        question: "在欣赏艺术或建筑时，你更容易被哪种美打动？",
+        hint: "判断你偏向皇家宏大叙事还是江南精微雅致",
+        options: [
+          { label: "A", text: "宏大壮丽、气吞山河的格局与气魄", tags: { 庄严: 2, 开放: 2, 皇家: 2, 火: 1, 金: 1 } },
+          { label: "B", text: "精巧雅致、细节考究的窗棂与借景", tags: { 诗意: 2, 曲折: 2, 人文: 2, 木: 1, 水: 1 } },
+          { label: "C", text: "苍凉神秘、穿越丝路与千年的历史沧桑", tags: { 沙漠: 2, 历史遗址: 2, 沉浸: 2, 土: 2 } },
+          { label: "D", text: "因地制宜、顺应自然地势的巧思与奇观", tags: { 奇险: 2, 山地: 2, 探索: 2, 木: 1 } }
+        ]
+      },
+      {
+        id: 12,
+        dimension: "旅行收获 · 理想记忆",
+        question: "结束一趟建筑文化之旅后，你最希望带回怎样的记忆？",
+        hint: "决定最终推荐理由的侧重点",
+        options: [
+          { label: "A", text: "内心彻底沉静下来，收获一段不被打扰的独处时光", tags: { 独处: 2, 宁静: 2, 沉浸: 2, 水: 1, 藏风聚气: 1 } },
+          { label: "B", text: "拍出极具震撼力的建筑大片，感受古人的工程奇迹", tags: { 探索: 2, 奇险: 1, 木构: 2, 金: 2, 登高望气: 1 } },
+          { label: "C", text: "读懂背后的朝代兴衰与文化脉络，增长见识", tags: { 历史: 2, 计划: 2, 人文: 2, 土: 1, 中轴明堂: 1 } },
+          { label: "D", text: "体验了当地风土人情，留下鲜活温暖的烟火记忆", tags: { 民俗: 2, 热闹: 2, 社交: 2, 火: 1, 围合安稳: 1 } }
+        ]
+      },
+      {
+        id: 13,
+        dimension: "风水选址 · 靠山与前坪",
+        question: "如果你要为自己选一处长住的宅院，你最看重哪种地势格局？",
+        hint: "对应传统堪舆中“负阴抱阳、背山面水”的选址直觉",
+        options: [
+          { label: "A", text: "背靠连绵青山作依靠，面前有开阔水面或湖泊", tags: { 背山面水: 3, 山地: 2, 湖泊: 2, 木: 1, 水: 1 } },
+          { label: "B", text: "四面有山林或高墙环抱，风平浪静、安全感拉满", tags: { 藏风聚气: 3, 围合: 2, 森林: 1, 宁静: 2, 土: 1 } },
+          { label: "C", text: "前方广场（明堂）宽阔方正，左右对称、视野端正", tags: { 中轴明堂: 3, 秩序: 2, 庄严: 2, 开放: 1, 金: 2 } },
+          { label: "D", text: "居高临下，俯瞰大江长河或苍茫群峰，气势非凡", tags: { 登高望气: 3, 远眺: 2, 奇险: 1, 河流: 1, 火: 2 } }
+        ]
+      },
+      {
+        id: 14,
+        dimension: "风水空间 · 水势与气脉",
+        question: "以下哪一种“水”与建筑的相处方式，最让你觉得灵动舒服？",
+        hint: "传统风水讲究“山管人丁水管财”，水脉形态深刻影响空间气场",
+        options: [
+          { label: "A", text: "蜿蜒活水绕院穿村，化作月沼与池塘静静聚气", tags: { 曲水环抱: 3, 湖泊: 2, 曲折: 2, 诗意: 2, 水: 2 } },
+          { label: "B", text: "开阔大湖在建筑正前方舒展开来，倒映山影与天光", tags: { 背山面水: 2, 湖泊: 2, 开放: 2, 皇家: 1, 水: 2 } },
+          { label: "C", text: "大江大河奔涌而过，站在高处听涛观澜", tags: { 登高望气: 2, 河流: 2, 远眺: 2, 自由: 1, 火: 2 } },
+          { label: "D", text: "不必临水，更爱大漠戈壁或黄土城垣的苍厚干爽", tags: { 围合安稳: 2, 沙漠: 2, 历史遗址: 2, 土: 2 } }
+        ]
+      },
+      {
+        id: 15,
+        dimension: "空间入口 · 过渡与仪式",
+        question: "进入一座心仪的建筑群时，你更偏爱哪种入口体验？",
+        hint: "反映你对“障景缓冲”与“直入明堂”的气场偏好",
+        options: [
+          { label: "A", text: "先经影壁、曲廊或山门转折，让心绪慢慢沉静下来", tags: { 藏风聚气: 2, 曲折: 2, 宁静: 2, 园林: 1, 木: 1 } },
+          { label: "B", text: "穿过层层高大城门与御道，庄重感步步升级", tags: { 中轴明堂: 3, 秩序: 2, 庄严: 2, 层次: 2, 金: 2 } },
+          { label: "C", text: "沿石阶或山路攀援而上，越过险处忽见奇观", tags: { 登高望气: 2, 奇险: 2, 山地: 2, 探索: 2, 火: 1 } },
+          { label: "D", text: "直接步入热闹的城门牌坊，融入人间烟火街市", tags: { 围合安稳: 2, 古城: 2, 热闹: 2, 民俗: 2, 土: 1 } }
+        ]
+      },
+      {
+        id: 16,
+        dimension: "光影与朝向 · 负阴抱阳",
+        question: "一天之中，你最想在哪个时段、哪种光线下逛古建筑？",
+        hint: "古建筑讲究坐北朝南与光影节奏",
+        options: [
+          { label: "A", text: "清晨薄雾未散时，水汽氤氲、光影柔和清冷", tags: { 曲水环抱: 2, 宁静: 2, 独处: 2, 诗意: 1, 水: 2 } },
+          { label: "B", text: "正午阳光洒满宽阔庭院，屋檐投影清晰利落", tags: { 中轴明堂: 2, 秩序: 2, 开放: 2, 金: 2, 火: 1 } },
+          { label: "C", text: "午后林荫斑驳，光柱斜照进幽深古殿或石窟", tags: { 藏风聚气: 2, 森林: 1, 沉浸: 2, 佛教: 2, 木: 1 } },
+          { label: "D", text: "黄昏日落与华灯初上时，看飞檐剪影与万家灯火", tags: { 登高望气: 2, 热闹: 1, 远眺: 2, 火: 2, 土: 1 } }
+        ]
+      },
+      {
+        id: 17,
+        dimension: "建筑尺度 · 包裹与释放",
+        question: "在以下四种空间尺度中，哪一种最容易给你带来能量？",
+        hint: "不同尺度对应不同的心理安全区与气场结构",
+        options: [
+          { label: "A", text: "尺度亲切的小庭院、天井与水榭，触手可及", tags: { 曲水环抱: 2, 园林: 2, 古村落: 2, 独处: 1, 水: 1 } },
+          { label: "B", text: "宏阔壮观的大殿与宽广丹陛，让人心生敬畏", tags: { 中轴明堂: 2, 皇家: 2, 庄严: 2, 历史: 1, 金: 2 } },
+          { label: "C", text: "高耸入云或悬于峭壁的垂直空间，带来视觉震撼", tags: { 登高望气: 3, 塔: 2, 奇险: 2, 探索: 2, 火: 2 } },
+          { label: "D", text: "城墙合围、巷道纵横的完整聚落，厚实且有归属感", tags: { 围合安稳: 3, 围合: 2, 古城: 2, 砖构: 1, 土: 2 } }
+        ]
+      },
+      {
+        id: 18,
+        dimension: "环境声音 · 听觉氛围",
+        question: "闭上眼睛想象你身处理想古建中，耳边最想听到什么声音？",
+        hint: "声音环境与空间的围合度、开敞度密切相关",
+        options: [
+          { label: "A", text: "松涛阵阵、古刹钟声与山涧泉鸣", tags: { 藏风聚气: 2, 山地: 2, 森林: 2, 佛教: 1, 木: 2 } },
+          { label: "B", text: "屋檐滴雨、微风穿廊与池塘锦鲤轻跃", tags: { 曲水环抱: 2, 宁静: 2, 诗意: 2, 湖泊: 1, 水: 2 } },
+          { label: "C", text: "高处劲风呼啸，或是大江拍岸的雄浑声响", tags: { 登高望气: 2, 开放: 2, 河流: 1, 奇险: 1, 火: 2 } },
+          { label: "D", text: "青石板脚步声、商铺吆喝与地道方言交谈", tags: { 围合安稳: 2, 热闹: 2, 民俗: 2, 社交: 2, 土: 2 } }
+        ]
+      },
+      {
+        id: 19,
+        dimension: "性格特质 · 边界感",
+        question: "在日常工作或学习中，你更偏好怎样的环境秩序？",
+        hint: "心理边界感往往直接投射到对建筑格局的偏好",
+        options: [
+          { label: "A", text: "条理分明、规则清晰、每件事都有明确归位", tags: { 中轴明堂: 2, 秩序: 2, 计划: 2, 金: 2 } },
+          { label: "B", text: "松弛灵动、留有余白，允许灵感在转角自然发生", tags: { 曲水环抱: 2, 曲折: 2, 自由: 2, 诗意: 1, 水: 2 } },
+          { label: "C", text: "独立安静、不被频繁打扰的专属角落", tags: { 藏风聚气: 2, 独处: 2, 围合: 1, 沉浸: 2, 木: 1 } },
+          { label: "D", text: "充满变化与挑战，喜欢站在全局视角把控方向", tags: { 登高望气: 2, 探索: 2, 开放: 2, 远眺: 1, 火: 2 } }
+        ]
+      },
+      {
+        id: 20,
+        dimension: "自然借景 · 窗外视野",
+        question: "推开古建筑的一扇木窗，你最期待映入眼帘的画面是？",
+        hint: "对应传统建筑“借景”与“对景”的审美取向",
+        options: [
+          { label: "A", text: "一池碧水、几竿翠竹与远处若隐若现的古塔", tags: { 曲水环抱: 2, 园林: 2, 湖泊: 2, 人文: 2, 水: 2 } },
+          { label: "B", text: "层峦叠嶂的青山与云雾缭绕的峡谷峭壁", tags: { 背山面水: 2, 山地: 2, 奇险: 2, 木: 2 } },
+          { label: "C", text: "连绵起伏的灰瓦屋脊与笔直规整的古城街巷", tags: { 围合安稳: 2, 古城: 2, 秩序: 1, 历史: 2, 土: 2 } },
+          { label: "D", text: "一眼望不到边的辽阔平原、大河或无垠戈壁", tags: { 登高望气: 2, 沙漠: 1, 开放: 2, 远眺: 2, 火: 1 } }
+        ]
+      },
+      {
+        id: 21,
+        dimension: "文化共鸣 · 精神寄托",
+        question: "以下哪一种传统哲学意境，最能引起你的内心共鸣？",
+        hint: "不同思想体系塑造了截然不同的建筑风水与空间形态",
+        options: [
+          { label: "A", text: "“天人合一、山水清音”的文人隐逸情怀", tags: { 曲水环抱: 2, 诗意: 2, 人文: 2, 园林: 1, 水: 2 } },
+          { label: "B", text: "“礼乐秩序、居中守正”的宏大礼制气象", tags: { 中轴明堂: 3, 庄严: 2, 秩序: 2, 皇家: 2, 金: 2 } },
+          { label: "C", text: "“禅意空灵、清净内省”的出世修行境界", tags: { 藏风聚气: 2, 佛教: 2, 宁静: 2, 独处: 2, 木: 2 } },
+          { label: "D", text: "“顺势借力、道法自然”的奇险营造智慧", tags: { 登高望气: 2, 道教: 2, 奇险: 2, 探索: 2, 火: 1 } }
+        ]
+      },
+      {
+        id: 22,
+        dimension: "季节偏好 · 气候氛围",
+        question: "如果只能挑一个季节去探访古建筑，你会选什么时候？",
+        hint: "气候与季节色彩与建筑材质、五行意象相呼应",
+        options: [
+          { label: "A", text: "烟雨蒙蒙的江南春季，草木初萌、湿润温柔", tags: { 曲水环抱: 2, 森林: 1, 湖泊: 1, 木: 2, 水: 2 } },
+          { label: "B", text: "秋高气爽的北方深秋，蓝天衬红墙、银杏落满阶", tags: { 中轴明堂: 2, 历史: 2, 秩序: 1, 金: 2, 土: 1 } },
+          { label: "C", text: "晴空万里的盛夏傍晚，江风拂面、晚霞满天", tags: { 登高望气: 2, 开放: 2, 河流: 1, 热闹: 1, 火: 2 } },
+          { label: "D", text: "静谧苍茫的冬日晴雪，飞檐覆雪、万籁俱寂", tags: { 藏风聚气: 2, 宁静: 2, 沉浸: 2, 独处: 2, 金: 1 } }
+        ]
+      },
+      {
+        id: 23,
+        dimension: "旅行节奏 · 停留深度",
+        question: "面对一处体量庞大的古建筑群，你通常会怎么分配时间？",
+        hint: "区分全局打卡型与局部沉浸型体验",
+        options: [
+          { label: "A", text: "提前做好攻略，按中轴和年代顺序完整走完核心点位", tags: { 中轴明堂: 2, 计划: 2, 秩序: 2, 历史: 1, 金: 1 } },
+          { label: "B", text: "不赶景点，挑一两处最舒服的亭廊或水岸坐着发呆半天", tags: { 藏风聚气: 2, 独处: 2, 宁静: 2, 沉浸: 2, 水: 2 } },
+          { label: "C", text: "专找偏僻角落、老匠人痕迹或制高点去发现隐藏视角", tags: { 登高望气: 2, 探索: 2, 自由: 2, 奇险: 1, 木构: 1 } },
+          { label: "D", text: "放慢脚步在附近老街住上一晚，体验清晨和夜晚的温差", tags: { 围合安稳: 2, 古村落: 2, 古城: 2, 民俗: 2, 土: 2 } }
+        ]
+      },
+      {
+        id: 24,
+        dimension: "建筑构件 · 细节偏爱",
+        question: "拍照记录古建筑时，你的镜头最常对准哪一类局部细节？",
+        hint: "从微观审美反推最契合的建筑结构类型",
+        options: [
+          { label: "A", text: "层叠繁复的木构斗拱与高耸飞檐", tags: { 木构: 2, 塔: 2, 楼阁: 1, 秩序: 1, 金: 2 } },
+          { label: "B", text: "造型各异的漏窗、月洞门与水面廊桥倒影", tags: { 曲水环抱: 2, 园林: 2, 诗意: 2, 曲折: 1, 水: 2 } },
+          { label: "C", text: "斑驳厚重的砖石城墙、马头墙与雕花门楼", tags: { 围合安稳: 2, 砖构: 2, 古城: 1, 古村落: 1, 土: 2 } },
+          { label: "D", text: "岩壁上的千年石窟造像、彩绘壁画或凌空栈道", tags: { 藏风聚气: 1, 石构: 2, 奇险: 2, 佛教: 2, 沉浸: 2 } }
+        ]
+      },
+      {
+        id: 25,
+        dimension: "综合直觉 · 灵魂共鸣",
+        question: "最后一题：如果此刻有一座建筑能成为你的“精神庇护所”，它更像？",
+        hint: "综合锁定你最核心的空间与风水格局诉求",
+        options: [
+          { label: "A", text: "藏在青山绿水间、曲径通幽的清雅院落或古刹", tags: { 背山面水: 2, 藏风聚气: 2, 宁静: 2, 独处: 2, 木: 2 } },
+          { label: "B", text: "坐北朝南、格局端正、自带磅礴气场的宫殿或皇家名园", tags: { 中轴明堂: 3, 皇家: 2, 庄严: 2, 层次: 2, 金: 2 } },
+          { label: "C", text: "临江据险或悬于绝壁、能让人瞬间打开格局的登高名胜", tags: { 登高望气: 3, 远眺: 2, 奇险: 2, 自由: 2, 火: 2 } },
+          { label: "D", text: "水脉环抱或城垣守护、承载数百年人间温情的古城古村", tags: { 曲水环抱: 2, 围合安稳: 2, 民俗: 2, 历史: 2, 土: 2 } }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 建筑标签数据库（覆盖文档 5 大类，坐标均经核验，可直接扩充至 30+ 条）
+    // =========================================================================
+    const BUILDINGS = [
+      {
+        id: "lingyin",
+        name: "灵隐寺",
+        category: "寺庙与宗教建筑",
+        province: "浙江",
+        city: "杭州",
+        location: "浙江省杭州市西湖区飞来峰北麓",
+        coords: [30.2428, 120.0967],
+        era: "东晋咸和年间始建，现存主要殿宇多为清末以来重建",
+        wuxing: ["木", "水"],
+        gradient: "from-[#284B45] to-[#1A3136]",
+        tags: ["寺庙", "山地", "森林", "围合", "宁静", "佛教", "木构", "木", "水", "独处", "沉浸", "背山面水", "藏风聚气"],
+        fengshui: {
+          pattern: "两峰夹溪 · 藏风聚气幽谷格局",
+          siting: "背倚北高峰为主山靠山，前临飞来峰作案山对景，冷泉溪自两峰间蜿蜒流过，形成典型的山环水抱、藏风聚气之势。",
+          spatialLogic: "寺宇顺山谷坡势逐级抬升，外有茂林修竹屏蔽喧嚣，内有中轴殿宇层层收束气场，极适合需要沉静独处、向内蓄能的人。"
+        },
+        archFeature: "依山就势沿中轴逐级抬升，殿宇隐于古木浓荫之间，与飞来峰石窟造像共同构成层次分明的山地佛寺空间。",
+        envFeature: "背靠北高峰、面朝飞来峰，林木葱郁、溪水潺潺，兼具山林静气与江南温润氛围。",
+        culture: "中国佛教禅宗著名古刹，承载江南千年佛寺文化与山水隐逸审美。",
+        tip: "建议清晨入寺避开人流高峰，沿冷泉溪慢行至大雄宝殿与药师殿，细看飞来峰沿溪石刻。"
+      },
+      {
+        id: "mogao",
+        name: "莫高窟",
+        category: "寺庙与宗教建筑",
+        province: "甘肃",
+        city: "敦煌",
+        location: "甘肃省酒泉市敦煌市东南鸣沙山东麓断崖",
+        coords: [40.0372, 94.8042],
+        era: "十六国至元代持续开凿（1987年列入世界文化遗产）",
+        wuxing: ["土", "金"],
+        gradient: "from-[#8F5D38] to-[#52341F]",
+        tags: ["寺庙", "历史遗址", "沙漠", "层次", "庄严", "佛教", "石构", "土", "金", "探索", "沉浸", "历史", "藏风聚气", "围合安稳"],
+        fengshui: {
+          pattern: "坐西朝东 · 断崖护脉绿洲格局",
+          siting: "背靠鸣沙山砾岩断崖避开西来风沙，前临宕泉河谷绿洲与三危山遥遥相对，构成大漠中难得的“背崖面水、朝迎晨光”格局。",
+          spatialLogic: "洞窟内敛深藏于山体之中，外部辽阔苍茫、内部幽深静谧，强烈的明暗与开合反差自带厚重聚气的沉浸力量。"
+        },
+        archFeature: "在砾岩断崖上分层开凿数百座洞窟，前设标志性九层楼木构窟檐，洞窟内部集建筑形制、彩塑与壁画于一体。",
+        envFeature: "大漠戈壁与鸣沙山断崖交界，苍茫辽阔，极具穿越丝绸之路的时空厚重感。",
+        culture: "丝绸之路多元文明交汇的艺术宝库，完整呈现中国千年佛教艺术与建筑演变。",
+        tip: "建议提前在官方渠道预约数字展示中心与实体洞窟联票，留足半天沉浸细看。"
+      },
+      {
+        id: "yingxian",
+        name: "应县木塔（佛宫寺释迦塔）",
+        category: "古塔与楼阁",
+        province: "山西",
+        city: "朔州应县",
+        location: "山西省朔州市应县佛宫寺内",
+        coords: [39.5653, 113.1819],
+        era: "辽代（1961年首批全国重点文物保护单位）",
+        wuxing: ["金", "木"],
+        gradient: "from-[#6E4431] to-[#3B261E]",
+        tags: ["塔", "城市", "远眺", "秩序", "庄严", "佛教", "木构", "金", "木", "探索", "历史", "计划", "中轴明堂", "登高望气"],
+        fengshui: {
+          pattern: "平川镇岳 · 八角擎天中轴格局",
+          siting: "矗立于大同盆地南缘开阔平川之上，远望恒山余脉，在传统风水中承担“平地起峰、镇守一方文脉与地气”的标杆作用。",
+          spatialLogic: "八角形平面呼应八卦方位，高台基座稳承地气，五层六檐配四层暗层逐级收分，展现出极具秩序感与稳定性的纵向空间结构。"
+        },
+        archFeature: "平面八角形纯木楼阁式佛塔，外观五层六檐、内设四层暗层，以数十种斗拱与榫卯构筑出精密的力学秩序。",
+        envFeature: "矗立于晋北广袤平川与古城街巷之间，轮廓挺拔醒目，夕阳下木构剪影极具张力。",
+        culture: "中国现存古老且高大的纯木结构楼阁式佛塔，被誉为中国传统木构营造技艺的巅峰典范。",
+        tip: "目前出于文物保护仅开放首层参观，建议绕塔一周细观各层斗拱变化与辽代台基浮雕。"
+      },
+      {
+        id: "huanghelou",
+        name: "黄鹤楼",
+        category: "古塔与楼阁",
+        province: "湖北",
+        city: "武汉",
+        location: "湖北省武汉市武昌区蛇山之巅",
+        coords: [30.5471, 114.2968],
+        era: "始建于三国时期，现楼于1981—1985年重建",
+        wuxing: ["火", "水"],
+        gradient: "from-[#A9442E] to-[#63261A]",
+        tags: ["楼阁", "河流", "城市", "开放", "远眺", "热闹", "历史", "火", "水", "自由", "社交", "人文", "登高望气"],
+        fengshui: {
+          pattern: "龟蛇锁江 · 临高望水开阔格局",
+          siting: "踞武昌蛇山高地，与隔江汉阳龟山遥相呼应，俯瞰长江与汉水交汇，属于极具气势的“据山临水、纳大江之气”的观景选址。",
+          spatialLogic: "楼阁四面通透、层层外挑，打破封闭围合感，通过逐级登高把视线无限外放，契合偏爱视野开阔、能量外放的性格。"
+        },
+        archFeature: "高台重檐攒尖顶楼阁，层层飞檐如鹤翼展翅，内部逐层登高、四面开敞，兼具视觉焦点与登临观景体验。",
+        envFeature: "踞蛇山高地俯瞰长江奔流与武汉三镇天际线，开阔豪迈。",
+        culture: "江南名楼代表，承载崔颢、李白等历代诗词文脉，是楚地人文精神的象征地标。",
+        tip: "适合傍晚时分登楼看长江落日与大桥夜景，也可与周边户部巷、长江大桥串联游览。"
+      },
+      {
+        id: "zhuozhengyuan",
+        name: "拙政园",
+        category: "园林与庭院建筑",
+        province: "江苏",
+        city: "苏州",
+        location: "江苏省苏州市姑苏区东北街178号",
+        coords: [31.3267, 120.6256],
+        era: "明代始建（1997年列入世界文化遗产）",
+        wuxing: ["水", "木"],
+        gradient: "from-[#2C4A52] to-[#1C3036]",
+        tags: ["园林", "湖泊", "曲折", "层次", "诗意", "宁静", "人文", "木构", "水", "木", "独处", "沉浸", "曲水环抱", "藏风聚气"],
+        fengshui: {
+          pattern: "曲水环抱 · 障景纳气园林格局",
+          siting: "以大面积池水为园心明堂，假山、花木与粉墙环绕四周形成微气候屏障，并巧借园外北寺塔作远景对景，小中见大。",
+          spatialLogic: "遵循“直则气散、曲则有情”的传统空间原则，用回廊、漏窗与曲桥放缓行进节奏，让气场与心境在步移景异间柔和流动。"
+        },
+        archFeature: "以水为主体，亭台轩榭、回廊小桥沿池错落分布，巧用框景、漏窗与借景（如借北寺塔入画），步移景异。",
+        envFeature: "水池占全园较大比例，荷风竹影、粉墙黛瓦，将江南山水意境浓缩于咫尺之间。",
+        culture: "中国古典私家园林代表作，凝聚明清文人隐逸审美与造园哲学。",
+        tip: "清晨开园即入或微雨时节前往体验尤佳，可顺道参观紧邻的苏州博物馆。"
+      },
+      {
+        id: "yiheyuan",
+        name: "颐和园",
+        category: "园林与庭院建筑",
+        province: "北京",
+        city: "北京海淀",
+        location: "北京市海淀区新建宫门路19号",
+        coords: [39.9975, 116.2689],
+        era: "清代乾隆年间（1750年）始建，1998年列入世界文化遗产",
+        wuxing: ["水", "土"],
+        gradient: "from-[#2E5066] to-[#1C3242]",
+        tags: ["园林", "山地", "湖泊", "开放", "远眺", "层次", "历史", "皇家", "水", "土", "计划", "沉浸", "背山面水", "中轴明堂"],
+        fengshui: {
+          pattern: "背山面湖 · 寿山福海皇家格局",
+          siting: "坐北朝南，北倚万寿山作厚重靠山（主山），南临浩渺昆明湖为开阔明堂，西借西山群峰与玉泉山塔入画，山水形势宏大完备。",
+          spatialLogic: "前山沿中轴线层层攀升至佛香阁，展现皇家秩序感；湖面以西堤与南湖岛分隔水势，兼具开阔胸怀与温柔层次。"
+        },
+        archFeature: "以万寿山为依托、昆明湖为主景，融合北方皇家宫殿的宏大秩序与江南园林的秀丽长廊、谐趣园景致。",
+        envFeature: "山水格局宏阔，既可登佛香阁俯瞰湖光山色，也可沿十七孔桥与西堤悠然漫步。",
+        culture: "中国保存完整的大型皇家行宫御苑，体现“虽由人作，宛自天开”的皇家造园巅峰。",
+        tip: "园区尺度较大，建议规划半天至一天路线：东宫门入→长廊→佛香阁→乘船游昆明湖→十七孔桥。"
+      },
+      {
+        id: "pingyao",
+        name: "平遥古城",
+        category: "古城与传统街区",
+        province: "山西",
+        city: "晋中平遥",
+        location: "山西省晋中市平遥县",
+        coords: [37.2037, 112.1791],
+        era: "明清城墙与传统街巷格局保存完整（1997年列入世界文化遗产）",
+        wuxing: ["土", "金"],
+        gradient: "from-[#5E5347] to-[#363029]",
+        tags: ["古城", "城市", "围合", "秩序", "热闹", "历史", "民俗", "砖构", "土", "金", "计划", "社交", "围合安稳", "中轴明堂"],
+        fengshui: {
+          pattern: "四方镇守 · 龟城围合聚气格局",
+          siting: "坐落于汾河东岸平川，外以完整砖石城墙环抱、六座城门寓意“龟城”稳固长久，城内遵循“左城隍、右县衙”传统礼制。",
+          spatialLogic: "外方内严的围合结构与丁字街巷有效阻挡寒风直冲，传统四合院“四水归堂”聚财纳气，适合看重踏实秩序与生活归属感的人。"
+        },
+        archFeature: "方形砖石城墙环抱，城内以南大街为轴呈现“左城隍、右县衙”的传统礼制格局，保留大量明清票号与北方四合院。",
+        envFeature: "厚重灰砖城垣与市井长街交织，既有严整的古代城市规划，又有鲜活的生活烟火气。",
+        culture: "明清晋商文化与古代金融票号发源地之一，是研究中国古代县城格局的活化石。",
+        tip: "推荐登古城墙俯瞰青砖灰瓦屋顶肌理，并串联参观日升昌票号、平遥县衙与协同庆。"
+      },
+      {
+        id: "hongcun",
+        name: "宏村",
+        category: "古城与传统街区",
+        province: "安徽",
+        city: "黄山黟县",
+        location: "安徽省黄山市黟县宏村镇",
+        coords: [30.0033, 117.9906],
+        era: "现存多为明清徽派民居（2000年列入世界文化遗产）",
+        wuxing: ["水", "木"],
+        gradient: "from-[#39555A] to-[#233438]",
+        tags: ["古村落", "山地", "湖泊", "曲折", "诗意", "宁静", "民俗", "水", "木", "独处", "沉浸", "人文", "背山面水", "曲水环抱"],
+        fengshui: {
+          pattern: "背山面水 · 牛形水系聚气格局",
+          siting: "北倚雷岗山为“牛头”靠山，南临南湖作开阔外明堂，西溪活水经水圳九曲十弯引入村中月沼（“牛胃”），是中国古代风水规划的经典范本。",
+          spatialLogic: "水脉穿家过户既调温防火又象征生气循环；民居高墙马头墙与内向天井“四水归堂”，兼具诗意流动与私密安稳。"
+        },
+        archFeature: "独具巧思的“牛形”村落水系规划，引溪水穿家过户汇入月沼与南湖；建筑为典型徽派马头墙、天井与精致三雕。",
+        envFeature: "背倚黄山余脉、面朝南湖画桥，晨雾与水面倒影宛如水墨长卷。",
+        culture: "徽州宗族文化与生态村落规划典范，保留承志堂、南湖书院等代表性民居与书院。",
+        tip: "建议在村内住一晚，清晨 6–7 点在月沼和南湖拍倒影，避开白日旅行团人潮。"
+      },
+      {
+        id: "gugong",
+        name: "故宫（紫禁城）",
+        category: "特殊历史建筑与文化景观",
+        province: "北京",
+        city: "北京东城",
+        location: "北京市东城区景山前街4号",
+        coords: [39.9160, 116.3907],
+        era: "明永乐年间建成，明清两代皇家宫殿（1987年列入世界文化遗产）",
+        wuxing: ["金", "火"],
+        gradient: "from-[#9B2E22] to-[#5E1A13]",
+        tags: ["历史遗址", "城市", "秩序", "庄严", "层次", "历史", "皇家", "木构", "金", "火", "计划", "开放", "中轴明堂", "背山面水"],
+        fengshui: {
+          pattern: "负阴抱阳 · 帝都中轴明堂格局",
+          siting: "坐北朝南居中轴正位，北筑景山作人工镇山靠山，前引内金水河如玉带环腰横贯太和门前，护城河与宫墙形成严密防护。",
+          spatialLogic: "以太和殿前宽阔广场为宏大明堂，三大殿高踞汉白玉三台之上，前朝开敞威严、后寝院落收束，呈现极致的礼制与秩序美感。"
+        },
+        archFeature: "严格遵循中轴对称与“前朝后寝”礼制，红墙黄瓦、汉白玉须弥座与宏大木构殿宇层层递进，空间秩序感极强。",
+        envFeature: "位居北京历史城中心，护城河与角楼环绕，气势恢宏庄重。",
+        culture: "世界上现存规模宏大、保存完整的木质结构古建筑群之一，集中国古代礼制、官式营造与宫廷艺术之大成。",
+        tip: "建议中轴三大殿与东西六宫、珍宝馆/钟表馆分段游览，出神武门后可登景山俯瞰紫禁城全景。"
+      },
+      {
+        id: "xuankongsi",
+        name: "悬空寺",
+        category: "特殊历史建筑与文化景观",
+        province: "山西",
+        city: "大同浑源",
+        location: "山西省大同市浑源县恒山金龙峡西侧翠屏峰峭壁间",
+        coords: [39.6658, 113.7050],
+        era: "始建年代久远，现存建筑多为明清重修",
+        wuxing: ["金", "火"],
+        gradient: "from-[#4A4E59] to-[#292C33]",
+        tags: ["寺庙", "山地", "远眺", "奇险", "佛教", "道教", "儒家", "木构", "金", "火", "探索", "自由", "登高望气", "藏风聚气"],
+        fengshui: {
+          pattern: "绝壁倚崖 · 避水藏锋奇险格局",
+          siting: "凌空嵌于恒山金龙峡翠屏峰半壁凹陷处，下方躲避峡谷洪流冲刷，上方借突出的绝壁岩檐遮风挡雨、减少暴晒，选址极富工程与堪舆巧思。",
+          spatialLogic: "背实面虚、半崖悬空，在狭长险峻的垂直空间内通过栈道曲折连通三教殿阁，极度契合敢于突破常规的探索型人格。"
+        },
+        archFeature: "半插横梁嵌于峭壁之中，以岩石作基、木柱辅撑，数十间殿阁通过栈道凌空相连，展现极致的山地空间巧思。",
+        envFeature: "背靠绝壁、下临深谷，视觉冲击力极强，自带奇险探索气质。",
+        culture: "中国罕见的佛、道、儒“三教合一”独特寺庙建筑，体现多元文化融合与高超营造智慧。",
+        tip: "如需登临栈道需提前关注登临票预约情况，从峡谷对面观景台拍摄全貌效果最佳。"
+      },
+      {
+        id: "foguangsi",
+        name: "佛光寺",
+        category: "寺庙与宗教建筑",
+        province: "山西",
+        city: "忻州五台",
+        location: "山西省忻州市五台县豆村镇佛光新村",
+        coords: [38.8689, 113.3873],
+        era: "东大殿建于唐大中十一年（857年，全国重点文物保护单位）",
+        wuxing: ["木", "土"],
+        gradient: "from-[#5A4434] to-[#34261D]",
+        tags: ["寺庙", "山地", "森林", "宁静", "庄严", "佛教", "木构", "木", "土", "独处", "沉浸", "历史", "藏风聚气", "背山面水"],
+        fengshui: {
+          pattern: "三面环山 · 坐东朝西隐逸山谷格局",
+          siting: "东、北、南三面青山环抱如天然太师椅，西面向开阔河谷敞开，古刹隐于深山台地之上，藏风聚气极佳。",
+          spatialLogic: "寺内随山势分为三进高台，最高处唐代东大殿宽厚舒展，深远出檐与粗壮斗拱营造出沉静雄浑的古唐气场。"
+        },
+        archFeature: "东大殿为中国现存珍贵的唐代殿堂式木构建筑，斗拱硕大雄浑，殿内集唐代建筑、彩塑、壁画、题记“四绝”于一体。",
+        envFeature: "远离都市喧嚣的晋北山谷，松柏掩映，清幽古朴。",
+        culture: "梁思成、林徽因于1937年实地测绘发现，被誉为“中国第一国宝”唐代木构典范。",
+        tip: "适合建筑爱好者深度慢游，建议留足时间细观东大殿七铺作斗拱与唐代塑像。"
+      },
+      {
+        id: "shaolin",
+        name: "少林寺",
+        category: "寺庙与宗教建筑",
+        province: "河南",
+        city: "郑州登封",
+        location: "河南省郑州市登封市嵩山五乳峰下",
+        coords: [34.5081, 112.9354],
+        era: "北魏太和十九年（495年）始建，2010年列入世界文化遗产",
+        wuxing: ["木", "金"],
+        gradient: "from-[#4E3B2B] to-[#2B2017]",
+        tags: ["寺庙", "山地", "森林", "秩序", "庄严", "佛教", "木构", "木", "金", "历史", "探索", "背山面水", "藏风聚气"],
+        fengshui: {
+          pattern: "中岳嵩山 · 五乳峰下天地之中格局",
+          siting: "背倚嵩山五乳峰，前临少室山与少溪河，地处古人认定的“天地之中”嵩岳腹地，山势雄奇环护。",
+          spatialLogic: "常住院沿七进中轴层层递进，外有古柏与塔林护持，刚健沉稳的礼佛空间与禅武合一的精神气质相得益彰。"
+        },
+        archFeature: "七进院落中轴对称布局，涵盖山门、天王殿、大雄宝殿、立雪亭及西侧240余座历代砖石墓塔组成的塔林。",
+        envFeature: "位于中岳嵩山少室山茂林深处，群峰环翠、气势沉雄。",
+        culture: "中国佛教禅宗祖庭与少林武术发源地，融合禅、武、医传统文化。",
+        tip: "参观完常住院后务必步行前往西侧塔林，还可顺登达摩洞俯瞰嵩山谷地。"
+      },
+      {
+        id: "chongsheng",
+        name: "崇圣寺三塔",
+        category: "寺庙与宗教建筑",
+        province: "云南",
+        city: "大理",
+        location: "云南省大理白族自治州大理古城北苍山麓",
+        coords: [25.7026, 100.1554],
+        era: "主塔千寻塔建于南诏时期（9世纪），南北小塔建于大理国时期",
+        wuxing: ["金", "水"],
+        gradient: "from-[#2D5060] to-[#1B313C]",
+        tags: ["寺庙", "塔", "山地", "湖泊", "开放", "远眺", "秩序", "佛教", "砖构", "金", "水", "历史", "背山面水", "中轴明堂"],
+        fengshui: {
+          pattern: "背苍山面洱海 · 三塔镇水格局",
+          siting: "背靠苍山应乐峰，东面浩渺洱海，三座佛塔呈鼎足之势屹立山海之间，古人借以镇水安澜、统摄山海气象。",
+          spatialLogic: "一主二副的对称三角构图与苍山雪峰、洱海波光构成天然宏阔明堂，兼具视觉聚焦与开朗舒展的空间感。"
+        },
+        archFeature: "主塔千寻塔为十六级密檐式方形空心砖塔，南北两座小塔为十级八角形密檐砖塔，造型挺拔优雅。",
+        envFeature: "苍山为屏、洱海为镜，蓝天白云下倒影入池，开阔明朗。",
+        culture: "南诏与大理国皇家寺院象征，见证西南边疆佛教文化与中原营造技艺的交融。",
+        tip: "园内“三塔倒影公园”机位极佳，建议晴朗上午顺光拍摄苍山与三塔同框。"
+      },
+      {
+        id: "yonghegong",
+        name: "雍和宫",
+        category: "寺庙与宗教建筑",
+        province: "北京",
+        city: "北京东城",
+        location: "北京市东城区雍和宫大街12号",
+        coords: [39.9469, 116.4111],
+        era: "清康熙三十三年（1694年）始建，乾隆九年（1744年）改为藏传佛教寺院",
+        wuxing: ["金", "火"],
+        gradient: "from-[#9A3324] to-[#5B1C13]",
+        tags: ["寺庙", "城市", "秩序", "庄严", "层次", "佛教", "皇家", "木构", "金", "火", "计划", "中轴明堂", "围合安稳"],
+        fengshui: {
+          pattern: "潜龙邸宅 · 七进中轴渐高格局",
+          siting: "位于北京内城东北角，原为清雍正帝潜邸与乾隆帝诞生地，坐北朝南，沿480米南北中轴步步推进。",
+          spatialLogic: "前半部保留王府仪制、后半部融入藏传佛教高阁，殿宇由南向北逐进增高至万福阁，形成步步登高、聚气凝神的空间序列。"
+        },
+        archFeature: "汉藏建筑风格完美融合，黄瓦红墙彰显皇家规格，万福阁内供奉18米高整根白檀木雕弥勒大佛。",
+        envFeature: "隐于北京胡同与银杏大道之间，门外车水马龙、门内檀香袅袅。",
+        culture: "清代中后期全国规格极高的藏传佛教格鲁派皇家寺院。",
+        tip: "深秋入口辇道两侧银杏金黄极美，可与对面的国子监、孔庙串联游览。"
+      },
+      {
+        id: "dayanta",
+        name: "大雁塔",
+        category: "古塔与楼阁",
+        province: "陕西",
+        city: "西安",
+        location: "陕西省西安市雁塔区大慈恩寺内",
+        coords: [34.2198, 108.9594],
+        era: "唐永徽三年（652年）玄奘主持始建，2014年列入世界文化遗产",
+        wuxing: ["土", "金"],
+        gradient: "from-[#875B3A] to-[#4E3421]",
+        tags: ["塔", "城市", "远眺", "秩序", "庄严", "佛教", "砖构", "土", "金", "历史", "计划", "中轴明堂", "登高望气"],
+        fengshui: {
+          pattern: "古都龙脉 · 慈恩高塔镇原格局",
+          siting: "雄踞唐长安城东南曲江高地（乐游原南缘），北望古城中轴、南瞻终南山脉，居高聚气、统领关中平川视野。",
+          spatialLogic: "方形七层楼阁式砖塔逐层收分如金字塔般沉稳，登塔四面辟券门可远眺长安四方，既有大唐端严秩序又具高远胸怀。"
+        },
+        archFeature: "高64.1米，纯砖仿木结构，壁面隐出倚柱、额枋与斗拱，造型简洁大气、比例端庄。",
+        envFeature: "周边开阔的南北广场与古寺园林相映，古今长安气息交融。",
+        culture: "玄奘法师译经藏经圣地，亦是唐代进士“雁塔题名”的文化地标。",
+        tip: "可购票登塔俯瞰西安城景，傍晚顺游北广场音乐喷泉与大唐不夜城。"
+      },
+      {
+        id: "tengwangge",
+        name: "滕王阁",
+        category: "古塔与楼阁",
+        province: "江西",
+        city: "南昌",
+        location: "江西省南昌市东湖区仿古街58号赣江东岸",
+        coords: [28.6841, 115.8756],
+        era: "唐永徽四年（653年）始建，现楼为1989年依梁思成草图重建",
+        wuxing: ["火", "水"],
+        gradient: "from-[#9E3B2B] to-[#5B2118]",
+        tags: ["楼阁", "河流", "城市", "开放", "远眺", "人文", "诗意", "历史", "火", "水", "自由", "社交", "登高望气", "背山面水"],
+        fengshui: {
+          pattern: "临赣江望西山 · 襟江带湖格局",
+          siting: "东依南昌古城、西临奔腾赣江，远眺西山梅岭，形成“枕城临江、坐东朝西迎落霞”的经典江南名楼格局。",
+          spatialLogic: "采用“明三暗七”的台阁结构，高大石台托起层层飞檐，步步登临视野愈发浩渺，极契合热爱文脉诗意与开阔格局的人。"
+        },
+        archFeature: "仿宋式高台重檐楼阁，碧瓦丹柱、飞阁流丹，内部陈列王勃《滕王阁序》主题艺术与历代楼阁模型。",
+        envFeature: "赣江江面宽阔，傍晚“落霞与孤鹜齐飞”的江天一色极具感染力。",
+        culture: "江南三大名楼之一，因初唐诗人王勃《滕王阁序》名扬千古。",
+        tip: "建议下午4点后登阁，既能看清江景与建筑细节，又能赏赣江日落与夜景亮灯。"
+      },
+      {
+        id: "yueyanglou",
+        name: "岳阳楼",
+        category: "古塔与楼阁",
+        province: "湖南",
+        city: "岳阳",
+        location: "湖南省岳阳市岳阳楼区洞庭北路洞庭湖东岸",
+        coords: [29.3746, 113.1289],
+        era: "始建于三国东吴，现存主体为清光绪六年（1880年）重修遗构",
+        wuxing: ["水", "木"],
+        gradient: "from-[#355A63] to-[#1F373D]",
+        tags: ["楼阁", "湖泊", "开放", "远眺", "人文", "诗意", "木构", "历史", "水", "木", "自由", "沉浸", "登高望气", "背山面水"],
+        fengshui: {
+          pattern: "踞城临湖 · 吞吐八百里洞庭格局",
+          siting: "建于岳阳古城西门城台之上，直面浩瀚洞庭湖与君山岛，将“前有浩瀚大水明堂、中有君山作案”的宏阔水势尽收眼底。",
+          spatialLogic: "全楼纯木结构以四根楠木通天柱承重，盔顶如古代将军头盔般独特，四面敞廊纳风观澜，胸怀瞬间豁然开朗。"
+        },
+        archFeature: "三层纯木结构盔顶建筑，采用如意斗拱与独特曲面屋顶，是中国现存极具特色的清代名楼真迹。",
+        envFeature: "紧临八百里洞庭湖水天一色，风帆远影与君山青螺尽在眼前。",
+        culture: "因范仲淹《岳阳楼记》“先天下之忧而忧”成为中国士大夫精神丰碑。",
+        tip: "景区内背诵《岳阳楼记》常有免票活动，可顺道乘船探访湖中君山岛。"
+      },
+      {
+        id: "leifengta",
+        name: "雷峰塔",
+        category: "古塔与楼阁",
+        province: "浙江",
+        city: "杭州",
+        location: "浙江省杭州市西湖区南山路15号夕照山雷峰顶",
+        coords: [30.2339, 120.1450],
+        era: "五代吴越国（975年）始建，1924年倒塌，2002年在原址遗址上重建",
+        wuxing: ["火", "水"],
+        gradient: "from-[#9C5C2E] to-[#593319]",
+        tags: ["塔", "湖泊", "山地", "远眺", "开放", "诗意", "民俗", "火", "水", "社交", "自由", "登高望气", "背山面水"],
+        fengshui: {
+          pattern: "南北双塔锁西湖 · 夕照峰顶望湖格局",
+          siting: "踞西湖南岸夕照山雷峰之巅，与北岸宝石山保俶塔隔湖相望，在西湖山水格局中构成“一湖映双塔”的视觉与风水收束。",
+          spatialLogic: "新塔以钢铜结构凌空覆盖保护千年砖塔遗址，登顶可360度环览西湖三面云山一面城，兼具古今对话与诗意登临体验。"
+        },
+        archFeature: "五层八角楼阁式铜构新塔，底层完整保护吴越国砖塔遗址与地宫出土文物展陈。",
+        envFeature: "俯瞰西湖苏堤、三潭印月与南屏晚钟，落日余晖洒满湖面时最为动人。",
+        culture: "“西湖十景”之雷峰夕照所在，承载《白蛇传》民间传说与吴越佛教文化。",
+        tip: "强烈推荐日落前1小时登塔顶层，看夕阳染红西湖与对岸城市亮灯。"
+      },
+      {
+        id: "liuyuan",
+        name: "留园",
+        category: "园林与庭院建筑",
+        province: "江苏",
+        city: "苏州",
+        location: "江苏省苏州市姑苏区留园路338号",
+        coords: [31.3156, 120.5926],
+        era: "明万历二十一年（1593年）始建（1997年列入世界文化遗产）",
+        wuxing: ["木", "水"],
+        gradient: "from-[#2F5249] to-[#1D352F]",
+        tags: ["园林", "湖泊", "曲折", "层次", "诗意", "宁静", "人文", "木构", "木", "水", "独处", "沉浸", "曲水环抱", "藏风聚气"],
+        fengshui: {
+          pattern: "欲扬先抑 · 四区流转聚气园林格局",
+          siting: "以中区山水池塘为气场核心，东区厅堂严整、西区山林幽深、北区田园野趣，四重空间以曲廊自然衔接。",
+          spatialLogic: "入口采用长达数十米的狭长曲折过道“先抑后扬”，通过漏窗透景层层蓄势，步入涵碧山房瞬间豁然开朗，堪称空间节奏教科书。"
+        },
+        archFeature: "以精妙的建筑空间处理闻名，拥有江南著名太湖石奇峰“冠云峰”与精美楠木厅堂。",
+        envFeature: "紧凑而富于变化，假山池水、花窗竹影与清幽庭院无缝切换。",
+        culture: "中国四大名园之一，清代盛氏修葺后成就江南私家园林空间艺术高峰。",
+        tip: "入园后放慢脚步感受入口曲廊的光影收缩，重点细看冠云峰与五峰仙馆。"
+      },
+      {
+        id: "wangshiyuan",
+        name: "网师园",
+        category: "园林与庭院建筑",
+        province: "江苏",
+        city: "苏州",
+        location: "江苏省苏州市姑苏区阔家头巷11号",
+        coords: [31.3003, 120.6299],
+        era: "南宋始建、清乾隆年间定型（1997年列入世界文化遗产）",
+        wuxing: ["水", "木"],
+        gradient: "from-[#274650] to-[#172B32]",
+        tags: ["园林", "湖泊", "曲折", "宁静", "诗意", "人文", "木构", "水", "木", "独处", "沉浸", "曲水环抱", "藏风聚气"],
+        fengshui: {
+          pattern: "以小见大 · 宅园合一静水聚气格局",
+          siting: "东宅西园布局紧凑，中部以仅半亩大小的彩霞池为聚气明堂，四周亭台轩榭低矮贴水而建，使水面显得疏朗深远。",
+          spatialLogic: "尺度克制亲切，步步有对景与借景，极少浪费空间，将隐逸渔父的清静心境浓缩在一座精致宅院里。"
+        },
+        archFeature: "中国古典园林“以少胜多”的极致范本，殿春簃庭院更是纽约大都会博物馆“明轩”的设计蓝本。",
+        envFeature: "一池静水倒映月到风来亭与引静桥，私密静谧、毫无局促感。",
+        culture: "浓缩明清苏州文人“居尘出尘”的生活哲学，夜晚昆曲评弹夜游极具韵味。",
+        tip: "若时间允许非常推荐体验网师园夜花园，灯光映水与实景戏曲体验独特。"
+      },
+      {
+        id: "bishushanzhuang",
+        name: "承德避暑山庄",
+        category: "园林与庭院建筑",
+        province: "河北",
+        city: "承德",
+        location: "河北省承德市双桥区丽正门大街",
+        coords: [40.9725, 117.9624],
+        era: "清康熙四十二年（1703年）始建，1994年列入世界文化遗产",
+        wuxing: ["土", "水"],
+        gradient: "from-[#3F5A45] to-[#26382A]",
+        tags: ["园林", "山地", "湖泊", "开放", "层次", "历史", "皇家", "木构", "土", "水", "计划", "沉浸", "背山面水", "藏风聚气"],
+        fengshui: {
+          pattern: "缩微九州 · 群山环抱塞外皇家格局",
+          siting: "借武烈河谷与燕山群峰为天然大屏，园内西北多山、东南多水，浓缩中国地势格局，兼具塞外雄浑与江南灵秀。",
+          spatialLogic: "宫殿区朴素淡雅不施彩绘，湖洲区移天缩地仿江南烟雨楼、金山亭，外八庙环绕东北山麓形成众星捧月之势。"
+        },
+        archFeature: "中国现存占地广大的古代帝王宫苑，分宫殿、湖泊、平原、山峦四大区，融南北建筑风格于一园。",
+        envFeature: "山峦起伏、湖洲荷风与草原松林并存，夏日气候清凉宜人。",
+        culture: "清代康乾盛世处理边疆与民族事务的第二政治中心，见证多民族文化交融。",
+        tip: "园区极大，建议湖区步行慢赏，山区可乘环山车登高俯瞰外八庙全景。"
+      },
+      {
+        id: "gongwangfu",
+        name: "恭王府",
+        category: "园林与庭院建筑",
+        province: "北京",
+        city: "北京西城",
+        location: "北京市西城区前海西街17号",
+        coords: [39.9365, 116.3793],
+        era: "清乾隆年间（1777年）始建，全国重点文物保护单位",
+        wuxing: ["土", "水"],
+        gradient: "from-[#354F52] to-[#203133]",
+        tags: ["园林", "城市", "围合", "秩序", "层次", "历史", "皇家", "木构", "土", "水", "计划", "沉浸", "背山面水", "围合安稳"],
+        fengshui: {
+          pattern: "什刹海畔 · 龙脉水口王府格局",
+          siting: "坐落北京什刹海（前海、后海）北岸水脉交汇处，前宅后园，后花园背倚人工叠石秘云洞（藏康熙御笔福字碑），聚水聚福。",
+          spatialLogic: "前府三路多进四合院严守礼制秩序，后园萃锦园则以假山池水、蝠厅戏楼营造出曲折优雅的私密享乐空间。"
+        },
+        archFeature: "北京保存完整的清代大型王府建筑群，集北方严谨四合院与江南园林造景于一体，素有“一座恭王府，半部清代史”之称。",
+        envFeature: "紧邻什刹海胡同水系，院内古藤海棠、曲径池塘闹中取静。",
+        culture: "先后历经和珅、永璘、恭亲王奕䜣三代府主，浓缩清代宫廷与士族文化。",
+        tip: "必看银安殿、锡晋斋楠木隔断、西洋门以及后花园秘云洞内的福字碑。"
+      },
+      {
+        id: "lijiang",
+        name: "丽江古城（大研古城）",
+        category: "古城与传统街区",
+        province: "云南",
+        city: "丽江",
+        location: "云南省丽江市古城区大研街道",
+        coords: [26.8670, 100.2330],
+        era: "始建于宋末元初（1997年列入世界文化遗产）",
+        wuxing: ["水", "木"],
+        gradient: "from-[#3B5968] to-[#233640]",
+        tags: ["古城", "山地", "河流", "曲折", "热闹", "民俗", "木构", "水", "木", "自由", "社交", "背山面水", "曲水环抱"],
+        fengshui: {
+          pattern: "无城墙水城 · 玉龙雪山为靠活水穿城",
+          siting: "北倚象山与玉龙雪山为天然靠山，顺应高原地势引玉泉水分为三股穿街绕巷，因历代土司姓木“木入框则为困”而独不筑城墙。",
+          spatialLogic: "以四方街为放射状核心，三眼井与穿巷水渠串联家家户户，打破北方古城严整方格，呈现自由流动的高原水城肌理。"
+        },
+        archFeature: "融合纳西族“三坊一照壁、四合五天井”民居与汉藏白营造技艺，穿斗式木构配精雕格子门窗。",
+        envFeature: "雪山遥映青瓦屋顶，高原清泉穿街流淌，兼具浪漫慢节奏与烟火气。",
+        culture: "茶马古道重镇与纳西东巴文化核心，保留木府宫室与纳西古乐。",
+        tip: "推荐清晨登狮子山万古楼看雪山与古城全景，避开白天商业主街喧闹。"
+      },
+      {
+        id: "tulou",
+        name: "福建土楼",
+        category: "古城与传统街区",
+        province: "福建",
+        city: "龙岩永定 / 漳州南靖",
+        location: "福建省龙岩市永定区及漳州市南靖县山区",
+        coords: [25.0231, 117.6858],
+        era: "12至20世纪持续建造（2008年列入世界文化遗产）",
+        wuxing: ["土", "木"],
+        gradient: "from-[#7A5438] to-[#4A311F]",
+        tags: ["古村落", "山地", "围合", "秩序", "民俗", "历史", "土", "木", "社交", "探索", "围合安稳", "藏风聚气"],
+        fengshui: {
+          pattern: "负山面溪 · 天圆地方宗族聚气格局",
+          siting: "多择闽西南山间溪谷平地，背靠葱郁山峦、面朝溪流梯田，以宏大圆形或方形夯土巨墙与山水浑然一体。",
+          spatialLogic: "“外闭内敞”的向心式布局，全族数百人环绕中心祖堂平等聚居，外墙厚重防御避风、内院天井采光聚气，极具宗族安全感。"
+        },
+        archFeature: "生土夯筑承重外墙厚达1—2米，内配穿斗木构回廊，冬暖夏凉、防震防火，代表作有承启楼、振成楼、田螺坑“四菜一汤”。",
+        envFeature: "青山翠竹与梯田溪水环抱，圆楼方楼错落山谷，视觉辨识度极高。",
+        culture: "客家与闽南先民南迁聚族而居的活态建筑奇观，体现“聚族同楼、长幼有序”的宗族文化。",
+        tip: "可串联南靖田螺坑观景台与永定承启楼、振成楼，住一晚山村体验清晨薄雾。"
+      },
+      {
+        id: "wuzhen",
+        name: "乌镇",
+        category: "古城与传统街区",
+        province: "浙江",
+        city: "嘉兴桐乡",
+        location: "浙江省嘉兴市桐乡市乌镇镇",
+        coords: [30.7428, 120.4878],
+        era: "唐代建镇，现存明清江南水乡风貌完整",
+        wuxing: ["水", "木"],
+        gradient: "from-[#2D4854] to-[#1A2C34]",
+        tags: ["古村落", "河流", "曲折", "诗意", "宁静", "民俗", "木构", "水", "木", "沉浸", "独处", "曲水环抱"],
+        fengshui: {
+          pattern: "十字水系 · 枕河人家江南水口格局",
+          siting: "京杭大运河支流穿镇而过形成“十字形”内河水网，水阁建筑半挑水面，石桥纵横锁住水口，构成温润柔和的江南水乡格局。",
+          spatialLogic: "沿河窄街与水巷并行，前街后河、桥桥相望（如桥里桥），视线随水波与粉墙黛瓦蜿蜒展开，适合放慢步调沉浸体验。"
+        },
+        archFeature: "典型江南水乡民居，黑瓦白墙、木柱水阁、石拱桥与传统染坊作坊保存完好。",
+        envFeature: "小桥流水、摇橹轻舟，夜晚西栅灯火倒映水面如梦似幻。",
+        culture: "茅盾、木心故里，融合千年运河民俗与当代戏剧、美术馆文化。",
+        tip: "西栅夜景与清晨无人的水巷最美，文艺爱好者不要错过西栅的木心美术馆。"
+      },
+      {
+        id: "fenghuang",
+        name: "凤凰古城",
+        category: "古城与传统街区",
+        province: "湖南",
+        city: "湘西凤凰",
+        location: "湖南省湘西土家族苗族自治州凤凰县沱江镇",
+        coords: [27.9490, 109.6040],
+        era: "清康熙四十三年（1704年）建城，湘西边城代表",
+        wuxing: ["水", "火"],
+        gradient: "from-[#3C565E] to-[#23343A]",
+        tags: ["古城", "山地", "河流", "曲折", "热闹", "民俗", "木构", "水", "火", "社交", "自由", "背山面水", "曲水环抱"],
+        fengshui: {
+          pattern: "依山傍沱江 · 玉带绕城吊脚楼格局",
+          siting: "南倚南华山翠峰，清澈沱江如碧绿玉带蜿蜒穿城而过，形成“城在山中、水在城中”的灵动山水围合。",
+          spatialLogic: "沿江成排木质吊脚楼顺崖架空临水而立，虹桥与跳岩跨江相连，白日烟雨清幽、入夜灯火热烈，动静交融。"
+        },
+        archFeature: "明清红砂岩城墙、北门城楼、虹桥风雨楼与临江木构吊脚楼群相映成趣。",
+        envFeature: "青山碧水与苗族土家族风情交织，晨雾泛舟沱江宛如沈从文笔下边城。",
+        culture: "文学大师沈从文与画家黄永玉故乡，承载湘西多民族边城历史记忆。",
+        tip: "清晨7点前去跳岩和虹桥拍沱江晨雾，夜晚再看两岸吊脚楼流光倒影。"
+      },
+      {
+        id: "tiantan",
+        name: "天坛",
+        category: "特殊历史建筑与文化景观",
+        province: "北京",
+        city: "北京东城",
+        location: "北京市东城区天坛东里甲1号",
+        coords: [39.8822, 116.4066],
+        era: "明永乐十八年（1420年）建成（1998年列入世界文化遗产）",
+        wuxing: ["金", "木"],
+        gradient: "from-[#234873] to-[#142A45]",
+        tags: ["历史遗址", "城市", "森林", "秩序", "庄严", "开放", "皇家", "木构", "金", "木", "计划", "沉浸", "中轴明堂"],
+        fengshui: {
+          pattern: "天圆地方 · 敬天法祖宇宙秩序格局",
+          siting: "位居北京外城正阳门东南（阳位），内外两重坛墙北圆南方象征“天圆地方”，古柏森森环护宽阔丹陛桥。",
+          spatialLogic: "以圜丘坛、皇穹宇、祈年殿构成由南向北步步升高的祭天轴线，无多余杂建筑遮挡天空，营造出人与苍穹对话的极致纯净秩序。"
+        },
+        archFeature: "祈年殿为三重檐圆形攒尖顶纯木大殿，蓝色琉璃瓦象征苍天，28根大柱暗合四季、十二月与十二时辰；回音壁与圜丘声学设计精妙。",
+        envFeature: "广袤古柏林环绕，开阔天空与深蓝琉璃瓦构成极具辨识度的色彩美学。",
+        culture: "明清两代皇帝祭天祈谷圣地，集中体现中国古代宇宙观与礼制建筑巅峰。",
+        tip: "建议从南门入园沿圜丘→回音壁→丹陛桥→祈年殿由南向北行进，体验古人祭天仪式感。"
+      },
+      {
+        id: "changcheng",
+        name: "长城（八达岭段）",
+        category: "特殊历史建筑与文化景观",
+        province: "北京",
+        city: "北京延庆",
+        location: "北京市延庆区八达岭镇军都山关沟古道北口",
+        coords: [40.3542, 116.0069],
+        era: "明弘治十八年（1505年）修筑，世界文化遗产长城代表段",
+        wuxing: ["土", "金"],
+        gradient: "from-[#5A534B] to-[#332F2A]",
+        tags: ["历史遗址", "山地", "远眺", "开放", "奇险", "庄严", "石构", "砖构", "土", "金", "探索", "自由", "登高望气"],
+        fengshui: {
+          pattern: "龙脊蜿蜒 · 居庸外镇据险雄关格局",
+          siting: "沿燕山山脉军都山脊线随山就势蜿蜒起伏，扼守居庸关北口咽喉，在宏观堪舆与军事地理上构成京师西北的钢铁龙脊屏障。",
+          spatialLogic: "城墙顺山脊高下盘旋，敌楼、关城与垛口层层呼应，登临北八楼极目千里，带来无与伦比的苍茫豪迈与格局感。"
+        },
+        archFeature: "条石为基、城砖砌筑的明代高规格边防城垣，宽可并行骏马，集关城、敌楼、烽火台与排水系统于一体。",
+        envFeature: "崇山峻岭连绵无际，春秋山花红叶与冬日苍茫雪景各具气魄。",
+        culture: "中华民族历史与工程奇迹的象征，见证数百年农耕与游牧文明的守望交汇。",
+        tip: "可乘京张高铁直达八达岭长城站，北线北八楼视野最开阔，南线相对清静适合拍照。"
+      },
+      {
+        id: "wuhouci",
+        name: "武侯祠",
+        category: "特殊历史建筑与文化景观",
+        province: "四川",
+        city: "成都",
+        location: "四川省成都市武侯区武侯祠大街231号",
+        coords: [30.6483, 104.0470],
+        era: "始建于蜀汉章武三年（223年），现存主体为清康熙十一年（1672年）重建",
+        wuxing: ["木", "土"],
+        gradient: "from-[#8F3528] to-[#4E1C15]",
+        tags: ["历史遗址", "园林", "城市", "围合", "秩序", "宁静", "人文", "历史", "木", "土", "沉浸", "中轴明堂", "藏风聚气"],
+        fengshui: {
+          pattern: "君臣合祀 · 红墙翠竹陵庙一体格局",
+          siting: "坐北朝南位于成都南郊古道旁，东为汉昭烈庙与武侯祠中轴殿宇，西为刘备惠陵封土古柏，陵庙相依、古木森严。",
+          spatialLogic: "大门至刘备殿、诸葛亮殿按礼制逐进递进，西侧惠陵红墙夹道翠竹摇曳，将庄重肃穆的祠堂秩序与川西园林清幽完美融合。"
+        },
+        archFeature: "中国少见的君臣合祀祠庙，采用川西青瓦红墙木构形制，馆藏唐代“三绝碑”与蜀汉文臣武将塑像。",
+        envFeature: "红墙竹影光影绝佳，古柏参天，一墙之隔便是热闹的锦里古街。",
+        culture: "中国三国文化圣地，承载刘备、诸葛亮“鞠躬尽瘁”的忠义与智慧精神。",
+        tip: "清晨入园拍红墙竹影人最少，参观完可从侧门直接步入锦里品尝川西小吃。"
+      },
+      {
+        id: "kongmiao",
+        name: "曲阜孔庙",
+        category: "特殊历史建筑与文化景观",
+        province: "山东",
+        city: "济宁曲阜",
+        location: "山东省济宁市曲阜市神道路",
+        coords: [35.5967, 116.9842],
+        era: "春秋鲁哀公十七年（前478年）始立，现存主体为明清规制（1994年列入世界文化遗产）",
+        wuxing: ["金", "木"],
+        gradient: "from-[#8E5B2A] to-[#4D3015]",
+        tags: ["历史遗址", "城市", "秩序", "庄严", "层次", "儒家", "人文", "历史", "木构", "金", "木", "计划", "中轴明堂", "围合安稳"],
+        fengshui: {
+          pattern: "九进中轴 · 宫殿规制儒家文脉格局",
+          siting: "以孔子故宅为原点向南延伸出长达1.3公里的南北中轴，九进院落层层推进，古桧古柏林立，将儒家礼乐秩序具象为宏大空间。",
+          spatialLogic: "前三进院落以古树牌坊引导入境，中段奎文阁与十三碑亭凝聚文气，核心杏坛与大成殿明堂开阔、庄严肃穆，极具定力与仪式感。"
+        },
+        archFeature: "仿皇宫规制兴建的中国三大古建筑群之一，大成殿前十根深浮雕盘龙石柱工艺精湛，历代御碑林立。",
+        envFeature: "红墙黄瓦掩映在数百年古柏苍翠之间，书卷气与庄严感并存。",
+        culture: "世界孔庙祖庭，与孔府、孔林合称“三孔”，是中华儒家文化核心地标。",
+        tip: "建议请讲解或租语音导览，将孔庙、孔府、孔林串联游览，感受完整儒家礼制空间。"
+      }
+    ];
+
+    const WUXING_META = {
+      金: { title: "金 · 秩序与结构", keywords: "秩序、结构、规则、清晰", desc: "你欣赏清晰的空间逻辑、中轴礼制或精密的营造结构，偏爱克制而有力的建筑美学。" },
+      木: { title: "木 · 自然与生机", keywords: "自然、生长、绿植、生命力", desc: "你向往与山林共生的建筑空间，木构温润与草木葱郁最能让你卸下疲惫。" },
+      水: { title: "水 · 流动与诗意", keywords: "流动、柔和、静谧、临水", desc: "你对柔和、静谧、曲径通幽的临水空间格外敏感，偏爱一步一景的东方诗意。" },
+      火: { title: "火 · 活力与登临", keywords: "活力、视觉焦点、热烈、开放", desc: "你偏爱开阔视野、视觉张力与鲜活能量，登高远眺或奇险地标最能点燃你的热情。" },
+      土: { title: "土 · 沉稳与厚重", keywords: "稳定、厚重、沉稳、围合", desc: "你偏爱有历史纵深与围合安全感的空间，古城街巷、厚重城垣或大漠石窟最让你沉浸。" }
+    };
+
+    const FENGSHUI_META = {
+      背山面水: {
+        title: "背山面水 · 依山观湖型格局",
+        keywords: "有靠有照 · 山环水抱",
+        desc: "你潜意识里看重“背后有依靠、面前有视野”的稳定感，背倚山峦、面朝开阔湖水的建筑选址最能让你身心放松。"
+      },
+      藏风聚气: {
+        title: "藏风聚气 · 幽谷静院型格局",
+        keywords: "山林护持 · 内敛蓄能",
+        desc: "你偏爱外有屏障、内有静气的包裹式空间，山谷古寺、深院回廊或崖壁内敛结构最能帮你隔绝外界干扰、恢复内在能量。"
+      },
+      中轴明堂: {
+        title: "中轴明堂 · 负阴抱阳礼制格局",
+        keywords: "居中守正 · 明堂开阔",
+        desc: "你对空间秩序与清晰边界有天然好感，坐北朝南、中轴对称且前坪（明堂）方正开阔的建筑格局最能给你踏实与力量。"
+      },
+      曲水环抱: {
+        title: "曲水环抱 · 灵动导气园林格局",
+        keywords: "曲径有情 · 活水穿流",
+        desc: "相比一览无余的直线动线，你更偏爱婉转流动的水脉与步移景异的转折空间，池塘、水圳与漏窗借景最能触发你的共鸣。"
+      },
+      登高望气: {
+        title: "登高望气 · 临江据险开阔格局",
+        keywords: "据高临远 · 气象万千",
+        desc: "你不喜欢被局促边界束缚，站在高塔、名楼或绝壁栈道上俯瞰江河群山的开敞气势，最能点燃你的探索欲与灵感。"
+      },
+      围合安稳: {
+        title: "围合安稳 · 城垣四水归堂格局",
+        keywords: "厚土守望 · 烟火聚财",
+        desc: "你钟情于城墙环抱、院落方正的传统聚落安全感，注重历史纵深与鲜活的人间烟火，厚重砖石与街巷肌理让你倍感亲切。"
+      }
+    };
+
+    const CATEGORIES = ["全部", "寺庙与宗教建筑", "古塔与楼阁", "园林与庭院建筑", "古城与传统街区", "特殊历史建筑与文化景观"];
+
+    // =========================================================================
+    // 3. 应用状态管理
+    // =========================================================================
+    const state = {
+      view: "home",
+      currentQ: 0,
+      answers: {}, // { questionId: optionIndex }
+      profile: null, // { tags, topTags, dominantWuxing, radar, ranked }
+      batchMode: "top", // "top" | "next" | "contrast"
+      exploreCategory: "全部",
+      exploreFengshui: "全部",
+      exploreSearch: "",
+      onlyFavorites: false,
+      favorites: [],
+      radarChart: null,
+      mapInstance: null,
+      mapMarkers: []
+    };
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem("zhujing_favs_v1");
+        if (raw) state.favorites = JSON.parse(raw);
+      } catch (e) {
+        state.favorites = [];
+      }
+      updateFavBadge();
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem("zhujing_favs_v1", JSON.stringify(state.favorites));
+      } catch (e) {}
+      updateFavBadge();
+    }
+
+    function updateFavBadge() {
+      const badge = document.getElementById("fav-badge");
+      if (badge) badge.textContent = String(state.favorites.length);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    // =========================================================================
+    // 4. 视图切换
+    // =========================================================================
+    function switchView(viewName) {
+      state.view = viewName;
+      ["home", "quiz", "result", "map", "explore"].forEach((v) => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== viewName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      if (viewName === "quiz") renderQuestion();
+      if (viewName === "result") renderResult();
+      if (viewName === "map") {
+        setTimeout(() => initOrUpdateMap(), 60);
+      }
+      if (viewName === "explore") renderExplore();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. 答题逻辑
+    // =========================================================================
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentQ];
+      document.getElementById("quiz-dimension").textContent = q.dimension;
+      document.getElementById("quiz-progress-text").textContent = `第 ${state.currentQ + 1} / ${QUESTIONS.length} 题`;
+      document.getElementById("quiz-progress-bar").style.width = `${((state.currentQ + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById("quiz-question").textContent = q.question;
+      document.getElementById("quiz-hint").textContent = q.hint;
+
+      const optionsEl = document.getElementById("quiz-options");
+      const chosen = state.answers[q.id];
+      optionsEl.innerHTML = q.options.map((opt, idx) => {
+        const isSel = chosen === idx;
+        return `
+          <button type="button" data-opt="${idx}" class="option-card w-full text-left p-4 rounded-xl border ${isSel ? "selected" : "border-[#E5DFD3] bg-white"} flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${isSel ? "bg-[#B83B2A] text-white" : "bg-[#F3EFE6] text-[#2C4A52]"}">${opt.label}</span>
+            <span class="text-sm sm:text-base text-[#1E242B] leading-relaxed pt-0.5">${opt.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      optionsEl.querySelectorAll("button[data-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.opt);
+          state.answers[q.id] = idx;
+          renderQuestion();
+          if (state.currentQ < QUESTIONS.length - 1) {
+            setTimeout(() => {
+              state.currentQ++;
+              renderQuestion();
+            }, 180);
+          }
+        });
+      });
+
+      const prevBtn = document.getElementById("prev-q-btn");
+      const nextBtn = document.getElementById("next-q-btn");
+      prevBtn.disabled = state.currentQ === 0;
+      nextBtn.textContent = state.currentQ === QUESTIONS.length - 1 ? "生成我的建筑推荐" : "下一题";
+    }
+
+    // =========================================================================
+    // 6. 画像计算与可解释规则匹配引擎
+    // =========================================================================
+    function computeProfile() {
+      const tagScores = {};
+      Object.entries(state.answers).forEach(([qId, optIdx]) => {
+        const q = QUESTIONS.find((item) => item.id === Number(qId));
+        if (!q || !q.options[optIdx]) return;
+        Object.entries(q.options[optIdx].tags).forEach(([tag, weight]) => {
+          tagScores[tag] = (tagScores[tag] || 0) + weight;
+        });
+      });
+
+      const wuxingKeys = ["金", "木", "水", "火", "土"];
+      const fengshuiKeys = ["背山面水", "藏风聚气", "中轴明堂", "曲水环抱", "登高望气", "围合安稳"];
+
+      let dominantWuxing = "水";
+      let maxWx = -1;
+      wuxingKeys.forEach((k) => {
+        const val = tagScores[k] || 0;
+        if (val > maxWx) {
+          maxWx = val;
+          dominantWuxing = k;
+        }
+      });
+
+      let dominantFengshui = "背山面水";
+      let maxFs = -1;
+      fengshuiKeys.forEach((k) => {
+        const val = tagScores[k] || 0;
+        if (val > maxFs) {
+          maxFs = val;
+          dominantFengshui = k;
+        }
+      });
+
+      const topTags = Object.entries(tagScores)
+        .filter(([k]) => !wuxingKeys.includes(k) && !fengshuiKeys.includes(k))
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([k]) => k);
+
+      // 五维雷达分
+      const sumOf = (keys) => keys.reduce((acc, k) => acc + (tagScores[k] || 0), 0);
+      const rawRadar = [
+        sumOf(["宁静", "独处", "诗意", "水", "曲折"]),
+        sumOf(["秩序", "庄严", "计划", "金", "皇家", "围合"]),
+        sumOf(["山地", "森林", "湖泊", "河流", "木", "园林"]),
+        sumOf(["历史", "人文", "民俗", "佛教", "古城", "古村落", "土"]),
+        sumOf(["探索", "奇险", "远眺", "开放", "自由", "火", "沙漠"])
+      ];
+      const maxR = Math.max(...rawRadar, 1);
+      const radar = rawRadar.map((v) => Math.max(25, Math.round((v / maxR) * 95)));
+
+      // 计算每座建筑的规则匹配度与可解释理由
+      const scored = BUILDINGS.map((b) => {
+        const matched = [];
+        let rawScore = 0;
+        b.tags.forEach((t) => {
+          if (tagScores[t]) {
+            rawScore += tagScores[t];
+            matched.push({ tag: t, weight: tagScores[t] });
+          }
+        });
+        matched.sort((a, b2) => b2.weight - a.weight);
+        return { ...b, rawScore, matched };
+      });
+
+      const maxRaw = Math.max(...scored.map((s) => s.rawScore), 1);
+      const minRaw = Math.min(...scored.map((s) => s.rawScore), 0);
+      const span = Math.max(maxRaw - minRaw, 1);
+
+      const ranked = scored
+        .map((item) => {
+          const matchScore = Math.round(66 + ((item.rawScore - minRaw) / span) * 31);
+          const keyTags = item.matched
+            .filter((m) => !wuxingKeys.includes(m.tag) && !fengshuiKeys.includes(m.tag))
+            .slice(0, 3)
+            .map((m) => m.tag);
+          const fsHits = item.matched.filter((m) => fengshuiKeys.includes(m.tag)).map((m) => m.tag);
+          const wxHit = item.wuxing.includes(dominantWuxing);
+          const reasonParts = [];
+          if (keyTags.length) {
+            reasonParts.push(`高度契合你在 25 题测试中呈现的「${keyTags.join("、")}」偏好`);
+          }
+          if (fsHits.length) {
+            reasonParts.push(`该建筑属「${item.fengshui.pattern}」，正契合你偏爱的「${fsHits.slice(0, 2).join("、")}」选址与空间格局`);
+          } else {
+            reasonParts.push(`其「${item.fengshui.pattern}」在选址气场上与你的空间直觉互补共鸣`);
+          }
+          if (wxHit) {
+            reasonParts.push(`五行意象亦呼应你的主导维度「${dominantWuxing}（${WUXING_META[dominantWuxing].keywords}）」`);
+          }
+          const fengshuiMatchNote = `${item.fengshui.siting} ${item.fengshui.spatialLogic}`;
+          return {
+            ...item,
+            matchScore,
+            matchedNames: [...fsHits.slice(0, 1), ...keyTags].slice(0, 4),
+            reason: reasonParts.join("；") + "。",
+            fengshuiMatchNote
+          };
+        })
+        .sort((a, b) => b.rawScore - a.rawScore);
+
+      // 画像标题
+      const personaTitle = `${topTags[0] || "诗意"}${topTags[1] || "沉浸"}型 · 空间探索者`;
+      const personaDesc = `你在测试中更倾向于「${topTags.slice(0, 4).join("、")}」的空间与旅行体验。${WUXING_META[dominantWuxing].desc}`;
+
+      state.profile = {
+        tagScores,
+        topTags,
+        dominantWuxing,
+        dominantFengshui,
+        personaTitle,
+        personaDesc,
+        radar,
+        ranked
+      };
+      state.batchMode = "top";
+    }
+
+    // =========================================================================
+    // 7. 渲染结果页
+    // =========================================================================
+    function renderResult() {
+      const emptyEl = document.getElementById("result-empty");
+      const contentEl = document.getElementById("result-content");
+      if (!state.profile) {
+        emptyEl.classList.remove("hidden");
+        contentEl.classList.add("hidden");
+        lucide.createIcons();
+        return;
+      }
+      emptyEl.classList.add("hidden");
+      contentEl.classList.remove("hidden");
+
+      const p = state.profile;
+      const wxInfo = WUXING_META[p.dominantWuxing];
+      const fsInfo = FENGSHUI_META[p.dominantFengshui];
+      document.getElementById("wuxing-badge").textContent = `五行趣味倾向：${wxInfo.title}`;
+      document.getElementById("persona-title").textContent = p.personaTitle;
+      document.getElementById("persona-desc").textContent = p.personaDesc;
+      document.getElementById("fengshui-pattern-title").textContent = `契合风水格局：${fsInfo.title}`;
+      document.getElementById("fengshui-keywords").textContent = fsInfo.keywords;
+      document.getElementById("fengshui-pattern-desc").textContent = fsInfo.desc;
+      document.getElementById("persona-tags").innerHTML = p.topTags
+        .map((t) => `<span class="px-2.5 py-1 rounded-full bg-[#EDF3F4] text-[#2C4A52] text-xs font-medium"># ${t}</span>`)
+        .join("");
+
+      // 雷达图
+      const ctx = document.getElementById("radar-chart").getContext("2d");
+      if (state.radarChart) state.radarChart.destroy();
+      state.radarChart = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: ["静谧诗意", "宏大秩序", "自然山水", "人文历史", "奇险远眺"],
+          datasets: [{
+            label: "偏好强度",
+            data: p.radar,
+            backgroundColor: "rgba(184, 59, 42, 0.16)",
+            borderColor: "#B83B2A",
+            pointBackgroundColor: "#2C4A52",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { display: false },
+              grid: { color: "#E5DFD3" },
+              pointLabels: { color: "#1E242B", font: { size: 11 } }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Top 1 核心推荐
+      const top1 = p.ranked[0];
+      const isFavTop = state.favorites.includes(top1.id);
+      document.getElementById("top-match-container").innerHTML = `
+        <div class="rounded-2xl overflow-hidden border border-[#E5DFD3] bg-white shadow-sm grid grid-cols-1 md:grid-cols-5">
+          <div class="md:col-span-2 bg-gradient-to-br ${top1.gradient} p-6 text-white flex flex-col justify-between min-h-[210px]">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium">核心推荐 Top 1</span>
+              <span class="text-2xl font-bold">${top1.matchScore}%</span>
+            </div>
+            <div class="space-y-1.5 mt-6">
+              <div class="text-xs opacity-85">${top1.category} · ${top1.province}${top1.city}</div>
+              <h3 class="font-serif-cn text-3xl font-bold">${top1.name}</h3>
+              <div class="text-xs opacity-80">五行趣味：${top1.wuxing.join(" / ")}</div>
+            </div>
+          </div>
+          <div class="md:col-span-3 p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="text-xs font-semibold text-[#B83B2A]">为什么最推荐这座建筑？</div>
+              <p class="text-sm text-[#1E242B] leading-relaxed">${top1.reason}</p>
+              <div class="p-3 rounded-xl bg-[#F4F7F7] border border-[#D4E0E2] space-y-1">
+                <div class="text-[11px] font-semibold text-[#2C4A52]">风水结构解析 · ${top1.fengshui.pattern}</div>
+                <p class="text-xs text-[#5A6570] leading-relaxed">${top1.fengshuiMatchNote}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${top1.matchedNames.map((t) => `<span class="px-2 py-0.5 rounded bg-[#FDF5F3] text-[#B83B2A] text-xs">命中：${t}</span>`).join("")}
+              </div>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+              <button type="button" data-detail="${top1.id}" class="px-4 py-2 rounded-lg bg-[#B83B2A] hover:bg-[#932C1E] text-white text-xs sm:text-sm font-medium">
+                查看建筑详情
+              </button>
+              <button type="button" data-fav="${top1.id}" class="px-4 py-2 rounded-lg border text-xs sm:text-sm font-medium ${isFavTop ? "border-[#B83B2A] text-[#B83B2A] bg-[#FDF5F3]" : "border-[#D8D0C0] text-[#5A6570] hover:bg-[#FAF8F3]"}">
+                ${isFavTop ? "已收藏" : "加入收藏"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderAlgoBreakdown();
+      renderCandidateGrid();
+      bindCardEvents(document.getElementById("top-match-container"));
+      lucide.createIcons();
+    }
+
+    function renderAlgoBreakdown() {
+      const box = document.getElementById("algo-breakdown");
+      if (!box || !state.profile) return;
+      const p = state.profile;
+      const top1 = p.ranked[0];
+      const topEntries = Object.entries(p.tagScores)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8);
+      const maxVal = Math.max(...topEntries.map((e) => e[1]), 1);
+
+      const leftHtml = `
+        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7] space-y-2">
+          <div class="font-semibold text-[#1E242B]">① 你的高频标签权重（Top 8）</div>
+          ${topEntries.map(([tag, val]) => `
+            <div class="flex items-center gap-2">
+              <span class="w-16 shrink-0 text-[#5A6570]">${tag}</span>
+              <div class="flex-1 h-2 rounded-full bg-[#E5DFD3] overflow-hidden">
+                <div class="h-full bg-[#2C4A52]" style="width:${Math.round((val / maxVal) * 100)}%"></div>
+              </div>
+              <span class="w-7 text-right font-semibold text-[#1E242B]">+${val}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const rightHtml = `
+        <div class="p-3.5 rounded-xl bg-[#FDF5F3] border border-[#F0D3CE] space-y-2">
+          <div class="font-semibold text-[#B83B2A]">② Top 1「${top1.name}」命中明细（总分 ${top1.rawScore} → 匹配度 ${top1.matchScore}%）</div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${top1.matched.map((m) => `<span class="px-2 py-1 rounded-md bg-white border border-[#F0D3CE] text-[#1E242B]">${m.tag} <strong class="text-[#B83B2A]">+${m.weight}</strong></span>`).join("")}
+          </div>
+          <p class="text-[11px] text-[#5A6570] pt-1 leading-relaxed">
+            匹配逻辑：汇总 25 题累计的用户标签向量，与 30 处建筑的标签库（含空间、环境、文化、五行与风水格局标签）逐项求交集加权得分，再线性映射为 66%–97% 匹配分。
+          </p>
+        </div>
+      `;
+      box.innerHTML = leftHtml + rightHtml;
+    }
+
+    function renderCandidateGrid() {
+      const p = state.profile;
+      const heading = document.getElementById("batch-heading");
+      let list = [];
+      if (state.batchMode === "top") {
+        heading.textContent = "为你精选的候选建筑（第 2–7 名）";
+        list = p.ranked.slice(1, 7);
+      } else if (state.batchMode === "next") {
+        heading.textContent = "更多匹配候选（第 4–9 名）";
+        list = p.ranked.slice(3, 9);
+      } else {
+        heading.textContent = "反差风格探索（发现与日常偏好不同的建筑）";
+        list = [...p.ranked].reverse().slice(0, 3);
+      }
+
+      const grid = document.getElementById("candidate-grid");
+      grid.innerHTML = list.map((b) => buildBuildingCardHtml(b, true)).join("");
+      bindCardEvents(grid);
+      lucide.createIcons();
+    }
+
+    function buildBuildingCardHtml(b, showMatch) {
+      const isFav = state.favorites.includes(b.id);
+      return `
+        <article class="bg-white rounded-2xl border border-[#E5DFD3] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="bg-gradient-to-br ${b.gradient} p-4 text-white flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] opacity-85">${b.category}</div>
+                <h4 class="font-serif-cn text-xl font-bold mt-0.5">${b.name}</h4>
+                <div class="text-xs opacity-85 mt-1">${b.province} · ${b.city}</div>
+              </div>
+              ${showMatch && b.matchScore ? `<div class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-bold shrink-0">匹配 ${b.matchScore}%</div>` : ""}
+            </div>
+            <div class="p-4 space-y-2.5">
+              <div class="inline-block px-2 py-0.5 rounded bg-[#F4F7F7] border border-[#D4E0E2] text-[11px] font-medium text-[#2C4A52]">格局：${b.fengshui.pattern}</div>
+              <p class="text-xs text-[#5A6570] leading-relaxed">${showMatch && b.reason ? b.reason : b.archFeature}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${(b.matchedNames || b.tags.slice(0, 4)).slice(0, 4).map((t) => `<span class="px-2 py-0.5 rounded bg-[#FAF8F3] border border-[#EAE4D7] text-[#2C4A52] text-[11px]">${t}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-[#F0EBE0] flex items-center justify-between">
+            <button type="button" data-detail="${b.id}" class="text-xs font-semibold text-[#2C4A52] hover:text-[#B83B2A]">查看详情 →</button>
+            <button type="button" data-fav="${b.id}" class="text-xs px-2.5 py-1 rounded-md border ${isFav ? "border-[#B83B2A] text-[#B83B2A] bg-[#FDF5F3]" : "border-[#D8D0C0] text-[#5A6570] hover:bg-[#FAF8F3]"}">
+              ${isFav ? "♥ 已收藏" : "♡ 收藏"}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardEvents(container) {
+      container.querySelectorAll("button[data-detail]").forEach((btn) => {
+        btn.addEventListener("click", () => openDetailModal(btn.dataset.detail));
+      });
+      container.querySelectorAll("button[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleFavorite(btn.dataset.fav));
+      });
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast("已取消收藏");
+      } else {
+        state.favorites.push(id);
+        showToast("已加入我的收藏");
+      }
+      saveFavorites();
+      if (state.view === "result") renderResult();
+      if (state.view === "explore") renderExplore();
+      if (!document.getElementById("detail-modal").classList.contains("hidden")) {
+        openDetailModal(id);
+      }
+    }
+
+    // =========================================================================
+    // 8. 全国建筑地图（Leaflet + ArcGIS 无密钥底图）
+    // =========================================================================
+    function initOrUpdateMap() {
+      if (!state.mapInstance) {
+        state.mapInstance = L.map("china-map").setView([34.5, 111.5], 4);
+        L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+          attribution: "Tiles &copy; Esri"
+        }).addTo(state.mapInstance);
+      }
+
+      state.mapMarkers.forEach((m) => m.remove());
+      state.mapMarkers = [];
+
+      const topIds = state.profile ? state.profile.ranked.slice(0, 3).map((b) => b.id) : [];
+      const dataSource = state.profile ? state.profile.ranked : BUILDINGS;
+
+      dataSource.forEach((b) => {
+        const isTop = topIds.includes(b.id);
+        const marker = L.circleMarker(b.coords, {
+          radius: isTop ? 10 : 7,
+          fillColor: isTop ? "#B83B2A" : "#2C4A52",
+          color: "#FFFFFF",
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.92
+        }).addTo(state.mapInstance);
+
+        const popupHtml = `
+          <div style="min-width:165px;font-family:sans-serif;">
+            <div style="font-size:11px;color:#5A6570;">${b.category}</div>
+            <div style="font-size:15px;font-weight:700;color:#1E242B;margin:2px 0;">${b.name}</div>
+            <div style="font-size:12px;color:#5A6570;">${b.province} · ${b.city}${b.matchScore ? ` ｜ 匹配 ${b.matchScore}%` : ""}</div>
+            <button type="button" onclick="window.__openBuildingDetail('${b.id}')" style="margin-top:8px;padding:4px 10px;border-radius:6px;background:#B83B2A;color:#fff;border:none;font-size:12px;cursor:pointer;">查看建筑详情</button>
+          </div>
+        `;
+        marker.bindPopup(popupHtml);
+        state.mapMarkers.push(marker);
+      });
+
+      state.mapInstance.invalidateSize();
+    }
+
+    // =========================================================================
+    // 9. 建筑库与收藏筛选
+    // =========================================================================
+    function renderExplore() {
+      const filtersEl = document.getElementById("category-filters");
+      filtersEl.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.exploreCategory === cat;
+        return `<button type="button" data-cat="${cat}" class="px-3 py-1.5 rounded-full text-xs font-medium transition ${active ? "bg-[#2C4A52] text-white" : "bg-[#FAF8F3] text-[#5A6570] hover:bg-[#EFE9DC]"}">${cat}</button>`;
+      }).join("");
+
+      filtersEl.querySelectorAll("button[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.exploreCategory = btn.dataset.cat;
+          renderExplore();
+        });
+      });
+
+      const favBtn = document.getElementById("toggle-fav-filter");
+      favBtn.className = `px-3.5 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1.5 ${state.onlyFavorites ? "border-[#B83B2A] bg-[#FDF5F3] text-[#B83B2A]" : "border-[#D8D0C0] text-[#5A6570] hover:bg-[#FAF8F3]"}`;
+
+      const source = state.profile ? state.profile.ranked : BUILDINGS;
+      const kw = state.exploreSearch.trim().toLowerCase();
+      const filtered = source.filter((b) => {
+        const catOk = state.exploreCategory === "全部" || b.category === state.exploreCategory;
+        const fsOk = state.exploreFengshui === "全部" || b.tags.includes(state.exploreFengshui);
+        const favOk = !state.onlyFavorites || state.favorites.includes(b.id);
+        const kwOk = !kw || [b.name, b.province, b.city, b.category, b.fengshui.pattern, ...b.tags].join(" ").toLowerCase().includes(kw);
+        return catOk && fsOk && favOk && kwOk;
+      });
+      const countEl = document.getElementById("explore-count");
+      if (countEl) countEl.textContent = `当前显示 ${filtered.length} / ${BUILDINGS.length} 处建筑`;
+
+      const grid = document.getElementById("explore-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E5DFD3] p-10 text-center text-sm text-[#5A6570]">当前筛选条件下暂无建筑，试试切换分类或去收藏喜欢的建筑吧。</div>`;
+      } else {
+        grid.innerHTML = filtered.map((b) => buildBuildingCardHtml(b, Boolean(state.profile))).join("");
+        bindCardEvents(grid);
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 10. 详情弹窗
+    // =========================================================================
+    function openDetailModal(id) {
+      const source = state.profile ? state.profile.ranked : BUILDINGS;
+      const b = source.find((item) => item.id === id);
+      if (!b) return;
+
+      const banner = document.getElementById("modal-banner");
+      banner.className = `p-6 text-white relative bg-gradient-to-br ${b.gradient}`;
+      document.getElementById("modal-category").textContent = b.category + (b.matchScore ? ` · 程序匹配度 ${b.matchScore}%` : "");
+      document.getElementById("modal-name").textContent = b.name;
+      document.getElementById("modal-location").textContent = b.location;
+
+      const reasonBox = document.getElementById("modal-reason-box");
+      if (b.reason) {
+        reasonBox.classList.remove("hidden");
+        document.getElementById("modal-reason").textContent = b.reason;
+      } else {
+        reasonBox.classList.add("hidden");
+      }
+
+      document.getElementById("modal-era").textContent = b.era;
+      document.getElementById("modal-env").textContent = `${b.envFeature}（五行趣味：${b.wuxing.join(" / ")}）`;
+      document.getElementById("modal-fs-pattern").textContent = b.fengshui.pattern;
+      document.getElementById("modal-fs-siting").textContent = "【山水选址】" + b.fengshui.siting;
+      document.getElementById("modal-fs-logic").textContent = "【空间气场】" + b.fengshui.spatialLogic;
+      document.getElementById("modal-arch").textContent = b.archFeature;
+      document.getElementById("modal-culture").textContent = b.culture;
+      document.getElementById("modal-tip").textContent = b.tip;
+      document.getElementById("modal-coords").textContent = `参考坐标：${b.coords[0].toFixed(4)}°N, ${b.coords[1].toFixed(4)}°E`;
+      document.getElementById("modal-tags").innerHTML = b.tags
+        .map((t) => `<span class="px-2.5 py-1 rounded-full bg-[#FAF8F3] border border-[#E5DFD3] text-[#2C4A52] text-xs"># ${t}</span>`)
+        .join("");
+
+      const favBtn = document.getElementById("modal-fav-btn");
+      const isFav = state.favorites.includes(b.id);
+      favBtn.textContent = isFav ? "♥ 已收藏" : "♡ 加入收藏";
+      favBtn.className = `px-4 py-2 rounded-lg border text-xs sm:text-sm font-medium transition ${isFav ? "border-[#B83B2A] text-[#B83B2A] bg-[#FDF5F3]" : "border-[#D8D0C0] text-[#1E242B] hover:bg-[#FAF8F3]"}`;
+      favBtn.onclick = () => toggleFavorite(b.id);
+
+      document.getElementById("detail-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+    window.__openBuildingDetail = openDetailModal;
+
+    function closeDetailModal() {
+      document.getElementById("detail-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 11. 分享文案复制
+    // =========================================================================
+    function copyShareSummary() {
+      if (!state.profile) return;
+      const p = state.profile;
+      const top3 = p.ranked.slice(0, 3).map((b, i) => `${i + 1}. ${b.name}（${b.province}${b.city} · 匹配度${b.matchScore}%）`).join("\n");
+      const text = `【筑境 · 性格与传统建筑风水匹配结果】\n我的空间画像：${p.personaTitle}\n契合风水格局：${FENGSHUI_META[p.dominantFengshui].title}\n五行趣味：${WUXING_META[p.dominantWuxing].title}\n最契合我的传统建筑：\n${top3}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("分享卡片文案已复制")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("分享卡片文案已复制");
+      } catch (e) {
+        showToast("复制失败，请手动选中复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 小组演示预设：按目标偏好标签为 25 题自动选择最契合的选项
+    const DEMO_PRESETS = {
+      jiangnan: {
+        label: "江南隐逸文人型",
+        prefer: ["宁静", "诗意", "曲水环抱", "湖泊", "园林", "水", "木", "独处", "曲折", "藏风聚气"]
+      },
+      imperial: {
+        label: "北方礼制秩序型",
+        prefer: ["秩序", "庄严", "中轴明堂", "皇家", "计划", "金", "历史", "城市", "围合安稳", "层次"]
+      },
+      explorer: {
+        label: "奇险登临探索型",
+        prefer: ["登高望气", "远眺", "奇险", "探索", "开放", "自由", "火", "山地", "河流", "塔", "楼阁"]
+      }
+    };
+
+    function runPresetDemo(presetKey) {
+      const preset = DEMO_PRESETS[presetKey];
+      if (!preset) return;
+      state.answers = {};
+      QUESTIONS.forEach((q) => {
+        let bestIdx = 0;
+        let bestScore = -1;
+        q.options.forEach((opt, idx) => {
+          let score = 0;
+          Object.entries(opt.tags).forEach(([t, w]) => {
+            if (preset.prefer.includes(t)) score += w;
+          });
+          if (score > bestScore) {
+            bestScore = score;
+            bestIdx = idx;
+          }
+        });
+        state.answers[q.id] = bestIdx;
+      });
+      computeProfile();
+      switchView("result");
+      showToast(`已切换演示画像：${preset.label}`);
+    }
+
+    // 纯前端 Canvas 绘制并下载古风宣纸匹配报告海报
+    function downloadResultPoster() {
+      if (!state.profile) return;
+      const p = state.profile;
+      const fsInfo = FENGSHUI_META[p.dominantFengshui];
+      const wxInfo = WUXING_META[p.dominantWuxing];
+      const top3 = p.ranked.slice(0, 3);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 1240;
+      const ctx = canvas.getContext("2d");
+
+      // 宣纸背景与边框
+      ctx.fillStyle = "#F7F4EE";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#D8D0C0";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+      ctx.strokeStyle = "#E5DFD3";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(44, 44, canvas.width - 88, canvas.height - 88);
+
+      // 顶部朱砂标题栏
+      ctx.fillStyle = "#2C4A52";
+      ctx.fillRect(64, 68, 56, 56);
+      ctx.fillStyle = "#F7F4EE";
+      ctx.font = "bold 32px serif";
+      ctx.fillText("筑", 76, 108);
+
+      ctx.fillStyle = "#1E242B";
+      ctx.font = "bold 30px serif";
+      ctx.fillText("筑境 · 性格与传统建筑风水匹配报告", 138, 100);
+      ctx.fillStyle = "#5A6570";
+      ctx.font = "18px sans-serif";
+      ctx.fillText("基于 25 题场景测试与 30 处中国代表性古建标签库", 138, 128);
+
+      // 画像主卡片
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(64, 158, 772, 260);
+      ctx.strokeStyle = "#E5DFD3";
+      ctx.strokeRect(64, 158, 772, 260);
+
+      ctx.fillStyle = "#B83B2A";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText("你的空间性格画像", 92, 198);
+
+      ctx.fillStyle = "#1E242B";
+      ctx.font = "bold 36px serif";
+      ctx.fillText(p.personaTitle, 92, 248);
+
+      ctx.fillStyle = "#2C4A52";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText(`契合风水格局：${fsInfo.title}`, 92, 294);
+      ctx.fillStyle = "#8E6524";
+      ctx.font = "18px sans-serif";
+      ctx.fillText(`五行趣味倾向：${wxInfo.title}（${wxInfo.keywords}）`, 92, 330);
+
+      ctx.fillStyle = "#5A6570";
+      ctx.font = "17px sans-serif";
+      ctx.fillText(`核心偏好标签：${p.topTags.map((t) => "#" + t).join("  ")}`, 92, 376);
+
+      // Top 3 推荐建筑
+      ctx.fillStyle = "#1E242B";
+      ctx.font = "bold 24px serif";
+      ctx.fillText("为你匹配的中国传统建筑 Top 3", 64, 472);
+
+      top3.forEach((b, i) => {
+        const y = 496 + i * 212;
+        ctx.fillStyle = i === 0 ? "#FDF5F3" : "#FFFFFF";
+        ctx.fillRect(64, y, 772, 190);
+        ctx.strokeStyle = i === 0 ? "#F0D3CE" : "#E5DFD3";
+        ctx.strokeRect(64, y, 772, 190);
+
+        ctx.fillStyle = i === 0 ? "#B83B2A" : "#2C4A52";
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText(`TOP ${i + 1}`, 90, y + 40);
+
+        ctx.fillStyle = "#1E242B";
+        ctx.font = "bold 28px serif";
+        ctx.fillText(b.name, 175, y + 42);
+
+        ctx.fillStyle = "#B83B2A";
+        ctx.font = "bold 26px sans-serif";
+        ctx.fillText(`匹配 ${b.matchScore}%`, 680, y + 42);
+
+        ctx.fillStyle = "#2C4A52";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText(`${b.province}·${b.city} ｜ ${b.category} ｜ 格局：${b.fengshui.pattern}`, 90, y + 80);
+
+        // 换行绘制选址说明
+        ctx.fillStyle = "#5A6570";
+        ctx.font = "16px sans-serif";
+        const lineText = b.fengshui.siting;
+        const maxChars = 42;
+        ctx.fillText(lineText.slice(0, maxChars), 90, y + 118);
+        if (lineText.length > maxChars) {
+          ctx.fillText(lineText.slice(maxChars, maxChars * 2) + (lineText.length > maxChars * 2 ? "…" : ""), 90, y + 146);
+        }
+      });
+
+      // 底部免责说明
+      ctx.fillStyle = "#5A6570";
+      ctx.font = "15px sans-serif";
+      ctx.fillText("* 本报告基于规则标签权重与传统建筑堪舆文化框架生成，仅作旅行与建筑探索参考。", 64, 1175);
+
+      const link = document.createElement("a");
+      link.download = `筑境匹配报告_${top3[0].name}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("古风结果海报已生成并开始下载");
+    }
+
+    // =========================================================================
+    // 12. 初始化事件绑定
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadFavorites();
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+      document.getElementById("brand-btn").addEventListener("click", () => switchView("home"));
+
+      document.getElementById("start-quiz-btn").addEventListener("click", () => {
+        state.currentQ = 0;
+        switchView("quiz");
+      });
+
+      document.getElementById("quick-demo-btn").addEventListener("click", () => {
+        QUESTIONS.forEach((q) => {
+          state.answers[q.id] = Math.floor(Math.random() * q.options.length);
+        });
+        computeProfile();
+        switchView("result");
+        showToast("已为你生成一组快速演示结果");
+      });
+
+      document.getElementById("go-explore-btn").addEventListener("click", () => switchView("explore"));
+      document.getElementById("empty-start-btn").addEventListener("click", () => {
+        state.currentQ = 0;
+        switchView("quiz");
+      });
+
+      document.getElementById("prev-q-btn").addEventListener("click", () => {
+        if (state.currentQ > 0) {
+          state.currentQ--;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById("next-q-btn").addEventListener("click", () => {
+        const q = QUESTIONS[state.currentQ];
+        if (state.answers[q.id] === undefined) {
+          showToast("请先选择一个最符合你的选项");
+          return;
+        }
+        if (state.currentQ < QUESTIONS.length - 1) {
+          state.currentQ++;
+          renderQuestion();
+        } else {
+          computeProfile();
+          switchView("result");
+        }
+      });
+
+      document.getElementById("share-result-btn").addEventListener("click", copyShareSummary);
+      document.getElementById("view-on-map-btn").addEventListener("click", () => switchView("map"));
+      document.getElementById("retake-quiz-btn").addEventListener("click", () => {
+        state.answers = {};
+        state.currentQ = 0;
+        switchView("quiz");
+      });
+
+      document.getElementById("swap-batch-btn").addEventListener("click", () => {
+        state.batchMode = state.batchMode === "top" ? "next" : "top";
+        renderCandidateGrid();
+      });
+
+      document.getElementById("explore-contrast-btn").addEventListener("click", () => {
+        state.batchMode = state.batchMode === "contrast" ? "top" : "contrast";
+        renderCandidateGrid();
+      });
+
+      document.getElementById("toggle-fav-filter").addEventListener("click", () => {
+        state.onlyFavorites = !state.onlyFavorites;
+        renderExplore();
+      });
+
+      document.getElementById("explore-search").addEventListener("input", (e) => {
+        state.exploreSearch = e.target.value;
+        renderExplore();
+      });
+
+      document.getElementById("fengshui-filter").addEventListener("change", (e) => {
+        state.exploreFengshui = e.target.value;
+        renderExplore();
+      });
+
+      document.getElementById("download-poster-btn").addEventListener("click", downloadResultPoster);
+
+      document.getElementById("toggle-algo-btn").addEventListener("click", () => {
+        const panel = document.getElementById("algo-panel");
+        panel.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".preset-demo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => runPresetDemo(btn.dataset.preset));
+      });
+
+      document.getElementById("close-modal-btn").addEventListener("click", closeDetailModal);
+      document.getElementById("detail-modal").addEventListener("click", (e) => {
+        if (e.target.id === "detail-modal") closeDetailModal();
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
