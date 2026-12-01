@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>筑境 · 个性化中国传统建筑与文化景观推荐平台</title>
+  <title>筑境 · 中国传统建筑风水格局与五行气场匹配平台</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -76,7 +76,7 @@
         </div>
         <div>
           <div class="font-serif-cn text-lg font-bold tracking-wide text-[#1E242B] leading-tight">筑境</div>
-          <div class="text-[11px] text-[#5A6570] hidden sm:block">从性格探索中国传统建筑</div>
+          <div class="text-[11px] text-[#5A6570] hidden sm:block">性格五行 · 传统建筑风水格局匹配</div>
         </div>
       </button>
 
@@ -101,13 +101,13 @@
         <div class="absolute right-0 top-0 w-64 h-64 bg-gradient-to-bl from-[#2C4A52]/10 to-transparent rounded-bl-full pointer-events-none"></div>
         <div class="max-w-2xl relative z-10 space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF5F3] border border-[#F0D3CE] text-[#B83B2A] text-xs font-medium">
-            <span>MVP 原型 · 规则标签可解释推荐</span>
+            <span>传统堪舆文化 · 五行气场与建筑风水结构分析</span>
           </div>
           <h1 class="font-serif-cn text-3xl sm:text-4xl font-bold text-[#1E242B] leading-snug">
-            循着你的性格与空间直觉，<br />遇见一座与你共鸣的中国古建筑
+            以性格观五行气场，<br />寻一座与你共振的中国传统风水格局
           </h1>
           <p class="text-[#5A6570] text-sm sm:text-base leading-relaxed">
-            不必背诵枯燥的景点清单。通过 25 道场景化问答，分析你的性格倾向、环境偏好、空间直觉与传统风水格局偏好，从全国代表性古建筑中为你匹配契合之地，并呈现清晰的风水结构与标签匹配解读。
+            不必懂复杂罗盘术语。通过 20 道日常性格与生活空间场景问答，推演你的主导五行（木火土金水 · 方位五常）与本命契合风水格局，从全国 30 处经典古建筑群中匹配山环水抱、藏风聚气之所，并深度拆解其风水结构。
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <button id="start-quiz-btn" type="button" class="px-6 py-3 rounded-xl bg-[#B83B2A] hover:bg-[#932C1E] text-white font-medium text-sm sm:text-base shadow-sm transition flex items-center gap-2">
@@ -125,7 +125,7 @@
           <div class="pt-3 border-t border-[#EFEAE0]">
             <div class="text-xs text-[#5A6570] mb-2 flex items-center gap-1.5">
               <i data-lucide="presentation" class="w-3.5 h-3.5 text-[#B83B2A]"></i>
-              <span>小组汇报一键演示（点击直接模拟对应性格完成 25 题并出结果）：</span>
+              <span>小组汇报一键演示（点击直接模拟对应性格完成 20 题并生成风水五行报告）：</span>
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" data-preset="jiangnan" class="preset-demo-btn px-3 py-1.5 rounded-lg bg-[#EDF3F4] hover:bg-[#DDE9EB] text-[#2C4A52] text-xs font-medium transition">
@@ -145,24 +145,24 @@
       <!-- 核心闭环步骤 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
-          <div class="text-xs font-semibold text-[#B83B2A]">01 · 场景化答题</div>
-          <h3 class="font-semibold text-[#1E242B]">6 大维度偏好采集</h3>
-          <p class="text-xs text-[#5A6570] leading-relaxed">覆盖性格、自然环境、空间感受、氛围、文化兴趣与旅行方式，避免枯燥直问。</p>
+          <div class="text-xs font-semibold text-[#B83B2A]">01 · 性格与生活场景</div>
+          <h3 class="font-semibold text-[#1E242B]">20 题隐性直觉测试</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">从日常决策、处事风格、选座与居住直觉切入，避免生硬的旅游问卷与明显指向。</p>
         </div>
         <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
-          <div class="text-xs font-semibold text-[#2C4A52]">02 · 画像构建</div>
-          <h3 class="font-semibold text-[#1E242B]">标签权重 + 五行趣味</h3>
-          <p class="text-xs text-[#5A6570] leading-relaxed">生成清晰的用户偏好画像与五维雷达图，辅以金木水火土空间文化趣味解读。</p>
+          <div class="text-xs font-semibold text-[#2C4A52]">02 · 五行气场推演</div>
+          <h3 class="font-semibold text-[#1E242B]">木火土金水全维映射</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">生成五行强弱雷达图，完整对应传统方位、五常、色系、数字、天干地支与相生关系。</p>
         </div>
         <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
-          <div class="text-xs font-semibold text-[#B08846]">03 · 规则匹配</div>
-          <h3 class="font-semibold text-[#1E242B]">可解释的建筑推荐</h3>
-          <p class="text-xs text-[#5A6570] leading-relaxed">透明展示命中的偏好标签与匹配原因，区分程序匹配度与科学心理诊断。</p>
+          <div class="text-xs font-semibold text-[#B08846]">03 · 风水格局拆解</div>
+          <h3 class="font-semibold text-[#1E242B]">靠山 · 明堂 · 水势解析</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">重点剖析传统建筑群的选址形势、藏风聚气原理与空间气场如何调和你的性格。</p>
         </div>
         <div class="bg-white rounded-xl border border-[#E5DFD3] p-5 space-y-2">
-          <div class="text-xs font-semibold text-[#2C4A52]">04 · 地图与探索</div>
-          <h3 class="font-semibold text-[#1E242B]">全国分布与收藏</h3>
-          <p class="text-xs text-[#5A6570] leading-relaxed">在交互式地图上查看推荐建筑地理分布，支持换一批、反向探索与收藏。</p>
+          <div class="text-xs font-semibold text-[#2C4A52]">04 · 堪舆地图探索</div>
+          <h3 class="font-semibold text-[#1E242B]">30 处古建风水图谱</h3>
+          <p class="text-xs text-[#5A6570] leading-relaxed">在全国地图上定位契合格局，支持按风水形制筛选、透视匹配算法并导出古风海报。</p>
         </div>
       </div>
 
@@ -202,7 +202,7 @@
       <div class="bg-white rounded-2xl border border-[#E5DFD3] p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex items-center justify-between text-xs text-[#5A6570]">
           <span id="quiz-dimension" class="px-2.5 py-1 rounded-full bg-[#EDF3F4] text-[#2C4A52] font-medium">维度</span>
-          <span id="quiz-progress-text" class="font-medium">第 1 / 25 题</span>
+          <span id="quiz-progress-text" class="font-medium">第 1 / 20 题</span>
         </div>
 
         <div class="w-full h-2 bg-[#ECE7DC] rounded-full overflow-hidden">
@@ -240,7 +240,7 @@
           <i data-lucide="compass" class="w-6 h-6"></i>
         </div>
         <h2 class="font-serif-cn text-xl font-bold">尚未生成你的性格与空间画像</h2>
-        <p class="text-sm text-[#5A6570]">完成 25 道场景选择题，即可查看你的性格画像、契合风水格局与专属建筑推荐。</p>
+        <p class="text-sm text-[#5A6570]">完成 20 道性格与空间直觉测试，即可查看你的专属五行图谱、契合风水格局与古建筑群解析。</p>
         <button id="empty-start-btn" type="button" class="px-6 py-2.5 rounded-xl bg-[#B83B2A] text-white text-sm font-medium hover:bg-[#932C1E]">
           去完成测试
         </button>
@@ -248,23 +248,27 @@
 
       <!-- 结果主体 -->
       <div id="result-content" class="space-y-6">
-        <!-- 用户画像 + 雷达图 -->
+        <!-- 大头模块 1：风水格局主画像 + 五行气场雷达图 -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-white rounded-2xl border border-[#E5DFD3] p-6 shadow-sm flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-[#E5DFD3] p-6 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="space-y-3.5">
               <div class="flex items-center justify-between flex-wrap gap-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[#B83B2A]">你的空间性格画像</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#B83B2A]">传统堪舆与五行性格解析报告</span>
                 <span id="wuxing-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-[#FAF3E6] text-[#8E6524] border border-[#EBD8B5]"></span>
               </div>
               <h2 id="persona-title" class="font-serif-cn text-2xl sm:text-3xl font-bold text-[#1E242B]"></h2>
               <p id="persona-desc" class="text-sm text-[#5A6570] leading-relaxed"></p>
-              <div id="fengshui-persona-box" class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#E5DFD3] space-y-1.5">
+
+              <!-- 风水格局大解析主块 -->
+              <div id="fengshui-persona-box" class="p-4 sm:p-5 rounded-2xl bg-[#F4F7F7] border border-[#C9D9DC] space-y-2.5">
                 <div class="flex items-center justify-between flex-wrap gap-2">
-                  <span class="text-xs font-semibold text-[#2C4A52]" id="fengshui-pattern-title">契合风水格局</span>
-                  <span class="text-[11px] text-[#8E6524] bg-[#FAF3E6] px-2 py-0.5 rounded-full border border-[#EBD8B5]" id="fengshui-keywords"></span>
+                  <span class="font-serif-cn text-base sm:text-lg font-bold text-[#2C4A52]" id="fengshui-pattern-title">契合风水格局</span>
+                  <span class="text-xs font-medium text-[#B83B2A] bg-white px-2.5 py-0.5 rounded-full border border-[#F0D3CE]" id="fengshui-keywords"></span>
                 </div>
-                <p id="fengshui-pattern-desc" class="text-xs text-[#5A6570] leading-relaxed"></p>
+                <p id="fengshui-pattern-desc" class="text-xs sm:text-sm text-[#1E242B] leading-relaxed"></p>
+                <div id="fengshui-elements-row" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs"></div>
               </div>
+
               <div id="persona-tags" class="flex flex-wrap gap-2 pt-1"></div>
             </div>
 
@@ -292,15 +296,32 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5DFD3] p-5 shadow-sm flex flex-col">
-            <div class="text-xs font-semibold text-[#2C4A52] mb-2">五维空间偏好分布</div>
-            <div class="relative h-56 w-full">
-              <canvas id="radar-chart"></canvas>
+          <!-- 右侧：五行气场分布雷达图 -->
+          <div class="bg-white rounded-2xl border border-[#E5DFD3] p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[#2C4A52] mb-1">五行气场强弱分布（木·火·土·金·水）</div>
+              <p class="text-[11px] text-[#5A6570] mb-2" id="wuxing-balance-tip"></p>
+              <div class="relative h-56 w-full">
+                <canvas id="radar-chart"></canvas>
+              </div>
             </div>
-            <div class="text-[11px] text-[#5A6570] mt-2 text-center">
-              * 依据答题标签权重计算，五行解读仅作文化趣味参考
+            <div class="text-[11px] text-[#5A6570] mt-3 pt-2.5 border-t border-[#F0EBE0] text-center">
+              * 依据 20 题性格与空间直觉权重推演，作传统文化与环境美学参考
             </div>
           </div>
+        </div>
+
+        <!-- 大头模块 2：专属五行对应图谱与相生解析（依据传统五行对应表） -->
+        <div class="bg-white rounded-2xl border border-[#E5DFD3] p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="font-serif-cn text-lg sm:text-xl font-bold text-[#1E242B]" id="wuxing-table-title">你的主导五行全维解析</h3>
+              <p class="text-xs text-[#5A6570] mt-0.5" id="wuxing-shengke-desc"></p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#FDF5F3] text-[#B83B2A] border border-[#F0D3CE]" id="wuxing-secondary-badge"></span>
+          </div>
+          <div id="wuxing-correspondence-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+          <div id="wuxing-fengshui-advice" class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7] text-xs sm:text-sm text-[#1E242B] leading-relaxed"></div>
         </div>
 
         <!-- 算法可解释性透视面板（汇报答辩展示用） -->
@@ -308,7 +329,7 @@
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h3 class="font-semibold text-sm sm:text-base text-[#2C4A52]">规则匹配算法透视（可解释性说明）</h3>
-              <p class="text-xs text-[#5A6570] mt-0.5">展示本次 25 题累计生成的用户标签权重，以及 Top 1 建筑的逐项命中打分明细</p>
+              <p class="text-xs text-[#5A6570] mt-0.5">展示本次 20 题累计生成的五行与风水格局权重，以及 Top 1 建筑群的逐项命中打分明细</p>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" data-preset="jiangnan" class="preset-demo-btn px-2.5 py-1 rounded-md bg-[#EDF3F4] text-[#2C4A52] text-xs hover:bg-[#DDE9EB]">切至：江南隐逸</button>
@@ -468,302 +489,246 @@
     const QUESTIONS = [
       {
         id: 1,
-        dimension: "旅行场景 · 氛围偏好",
-        question: "假设你有一个完全自由的周末，你最愿意去哪里？",
-        hint: "凭第一直觉选择最能让你放松的场景",
+        dimension: "处事底色 · 五常直觉",
+        question: "团队合作遇到明显分歧、项目推进卡壳时，你最本能的第一反应是？",
+        hint: "反映你内在的性格底色与气场特质",
         options: [
-          { label: "A", text: "深山古树环绕的清幽古寺", tags: { 宁静: 2, 山地: 2, 森林: 2, 独处: 2, 佛教: 1, 木: 2 } },
-          { label: "B", text: "烟火气十足、灯笼高挂的古城街区", tags: { 热闹: 2, 城市: 1, 古城: 2, 民俗: 2, 社交: 2, 土: 2 } },
-          { label: "C", text: "临水而建、一步一景的江南园林或水村", tags: { 诗意: 2, 湖泊: 2, 曲折: 2, 宁静: 1, 水: 2, 沉浸: 1 } },
-          { label: "D", text: "登高远眺、视野开阔的高塔或山顶楼阁", tags: { 远眺: 2, 开放: 2, 探索: 1, 火: 2, 自由: 1 } }
+          { label: "A", text: "先安抚大家情绪，尽量照顾每个人的难处，寻找温和折中方案", tags: { 木: 3, 仁: 2, 宁静: 1, 藏风聚气: 1, 曲水环抱: 1 } },
+          { label: "B", text: "主动站出来带动气氛，把目标和愿景重新讲清楚，让大家燃起干劲", tags: { 火: 3, 礼: 2, 开放: 1, 登高望气: 2, 社交: 1 } },
+          { label: "C", text: "稳住节奏，先盘点手头已有资源和底线，把最基础的事一步步落稳", tags: { 土: 3, 信: 2, 围合安稳: 2, 计划: 1, 层次: 1 } },
+          { label: "D", text: "直接切中要害，按规则和逻辑划清权责边界，迅速拍板定方案", tags: { 金: 3, 义: 2, 秩序: 2, 中轴明堂: 2, 计划: 1 } },
+          { label: "E", text: "先退后一步冷静观察全局，绕开正面硬碰硬，另辟蹊径化解僵局", tags: { 水: 3, 智: 2, 曲水环抱: 2, 独处: 1, 自由: 1 } }
         ]
       },
       {
         id: 2,
-        dimension: "环境偏好 · 自然基底",
-        question: "如果让你在一个地方静静待上一整天，你最偏爱哪种自然环境？",
-        hint: "自然环境决定建筑的选址气质",
+        dimension: "空间本能 · 餐厅选座",
+        question: "一个人走进一家陌生且空位很多的安静咖啡馆，你会下意识坐哪里？",
+        hint: "日常选座往往最真实地暴露你的“靠山与明堂”空间安全感需求",
         options: [
-          { label: "A", text: "茂密山林与清冽泉溪", tags: { 山地: 2, 森林: 2, 木: 2, 宁静: 1 } },
-          { label: "B", text: "辽阔大漠、绝壁岩石与苍茫天地", tags: { 沙漠: 2, 山地: 1, 奇险: 2, 探索: 2, 金: 1, 土: 1 } },
-          { label: "C", text: "江河湖泊与烟雨倒影", tags: { 湖泊: 2, 河流: 2, 水: 2, 诗意: 1 } },
-          { label: "D", text: "历史厚重、肌理清晰的城市中轴与城垣", tags: { 城市: 2, 秩序: 2, 历史: 2, 金: 2 } }
+          { label: "A", text: "背靠实墙、面向大厅和门口的卡座，背后踏实、眼前一览无余", tags: { 背山面水: 3, 中轴明堂: 2, 土: 2, 金: 1, 秩序: 1 } },
+          { label: "B", text: "拐角里被绿植或屏风半遮挡的角落，越不被路人目光扫到越好", tags: { 藏风聚气: 3, 木: 2, 水: 1, 独处: 2, 围合: 1 } },
+          { label: "C", text: "二楼临窗最高处的高脚凳，可以俯瞰整条街的风景和人流", tags: { 登高望气: 3, 火: 2, 金: 1, 远眺: 2, 开放: 2 } },
+          { label: "D", text: "靠着庭院水景或落地窗边的位置，边喝边看窗外光影慢慢移动", tags: { 曲水环抱: 3, 水: 2, 木: 1, 诗意: 2, 沉浸: 1 } }
         ]
       },
       {
         id: 3,
-        dimension: "空间感受 · 尺度与边界",
-        question: "步入一座建筑时，哪种空间感受最容易让你觉得“舒服”？",
-        hint: "反映你对空间尺度与秩序的潜意识偏好",
+        dimension: "居住直觉 · 理想书房",
+        question: "如果给你一间完全由自己布置的书房或卧室，你最不能妥协的是？",
+        hint: "对应传统宅居风水中的采光、边界与气脉流向",
         options: [
-          { label: "A", text: "边界明确、中轴对称、秩序清晰", tags: { 秩序: 2, 庄严: 2, 金: 2, 计划: 1 } },
-          { label: "B", text: "视野开阔、可以登高临风远眺", tags: { 开放: 2, 远眺: 2, 火: 2, 自由: 1 } },
-          { label: "C", text: "被自然温柔包围、曲径通幽、略有隐蔽感", tags: { 曲折: 2, 围合: 1, 宁静: 2, 水: 1, 木: 1 } },
-          { label: "D", text: "层层递进、充满岁月痕迹与故事感", tags: { 层次: 2, 历史: 2, 沉浸: 2, 土: 2 } }
+          { label: "A", text: "家具必须方正对称、桌面井井有条，视线干净利落无杂物", tags: { 中轴明堂: 3, 金: 3, 秩序: 2, 庄严: 1 } },
+          { label: "B", text: "一定要有朝南的大窗和充足阳光，房间敞亮温暖、视野不能被挡", tags: { 登高望气: 2, 背山面水: 2, 火: 3, 开放: 2 } },
+          { label: "C", text: "隔音要好、厚窗帘拉上后有被包裹的窝居感，像自己的秘密堡垒", tags: { 藏风聚气: 3, 围合安稳: 2, 土: 2, 水: 1, 围合: 2 } },
+          { label: "D", text: "摆满绿植、原木书架或小茶台，让整个房间透着自然生机和松弛感", tags: { 曲水环抱: 2, 背山面水: 1, 木: 3, 宁静: 2, 森林: 1 } }
         ]
       },
       {
         id: 4,
-        dimension: "行为倾向 · 性格与决策",
-        question: "当原定的旅行计划突然因为天气或人流被打乱时，你通常会怎么做？",
-        hint: "了解你的计划性与随性探索倾向",
+        dimension: "情绪修复 · 压力出口",
+        question: "连续高强度忙碌一周后，你彻底精疲力竭，哪种方式最能帮你回血？",
+        hint: "情绪回血方式对应不同五行气场的滋养方向",
         options: [
-          { label: "A", text: "迅速查资料、重新规划一条井井有条的备选路线", tags: { 计划: 2, 秩序: 2, 金: 2 } },
-          { label: "B", text: "顺其自然，拐进旁边没去过的小巷随机探索", tags: { 探索: 2, 自由: 2, 曲折: 1, 火: 1 } },
-          { label: "C", text: "找一处安静的廊亭或茶室坐下来慢慢发呆", tags: { 独处: 2, 宁静: 2, 水: 2, 沉浸: 1 } },
-          { label: "D", text: "和同行伙伴商量，找个热闹有意思的地方一起逛", tags: { 社交: 2, 热闹: 2, 土: 1, 火: 1 } }
+          { label: "A", text: "去树木茂密的公园或林荫小道慢走，闻着泥土和青草气息放空", tags: { 木: 3, 藏风聚气: 2, 山地: 1, 森林: 2, 宁静: 1 } },
+          { label: "B", text: "冲到高处吹吹风、看一场壮阔日落，或约朋友吃顿热辣大餐释放", tags: { 火: 3, 登高望气: 2, 开放: 1, 热闹: 2, 社交: 1 } },
+          { label: "C", text: "在家好好睡一觉、整理房间、做一顿热腾腾的家常饭，找回踏实感", tags: { 土: 3, 围合安稳: 3, 围合: 1, 计划: 1 } },
+          { label: "D", text: "听着白噪音或雨声泡个热水澡，彻底断联半天，让思绪沉进水里", tags: { 水: 3, 曲水环抱: 2, 独处: 2, 沉浸: 2, 湖泊: 1 } }
         ]
       },
       {
         id: 5,
-        dimension: "文化偏好 · 内容兴趣",
-        question: "参观古建筑时，你最容易被哪一类细节深深吸引？",
-        hint: "对应建筑数据库中的文化与结构标签",
+        dimension: "方位与光感 · 晨昏直觉",
+        question: "一天之中，哪个时段的光线和空气最让你觉得头脑清醒、状态极佳？",
+        hint: "传统五行对应四时与方位（东木朝气、南火正午、西金薄暮、北水夜静）",
         options: [
-          { label: "A", text: "精妙的斗拱、纯木榫卯结构与营造技艺", tags: { 木构: 2, 秩序: 1, 塔: 1, 金: 2, 探索: 1 } },
-          { label: "B", text: "壁画造像、禅意碑刻与宗教精神氛围", tags: { 佛教: 2, 道教: 1, 庄严: 2, 沉浸: 2 } },
-          { label: "C", text: "文人题咏、借景构图与诗词意境", tags: { 人文: 2, 诗意: 2, 园林: 2, 水: 2 } },
-          { label: "D", text: "市井街巷、宗族民居与鲜活的地方民俗", tags: { 民俗: 2, 古城: 1, 古村落: 2, 土: 2 } }
+          { label: "A", text: "清晨朝霞初升（东方意象），万物苏醒、带着清冽的生长感", tags: { 木: 3, 背山面水: 2, 宁静: 1, 森林: 1 } },
+          { label: "B", text: "午间艳阳高照（南方意象），光线炽烈通透、充满行动力", tags: { 火: 3, 中轴明堂: 2, 开放: 2, 登高望气: 1 } },
+          { label: "C", text: "日落前的金色黄昏（西方意象），轮廓锐利、沉静而有仪式感", tags: { 金: 3, 中轴明堂: 2, 庄严: 2, 历史: 1 } },
+          { label: "D", text: "夜深人静的午夜时分（北方意象），万籁俱寂、灵感如泉涌", tags: { 水: 3, 藏风聚气: 2, 独处: 2, 沉浸: 2 } }
         ]
       },
       {
         id: 6,
-        dimension: "旅行方式 · 社交能量",
-        question: "以下哪种逛古建的方式，最能让你玩得尽兴？",
-        hint: "区分独处沉浸型与社交分享型体验",
+        dimension: "色彩气场 · 潜意识审美",
+        question: "如果不考虑流行趋势，以下哪组色彩质感长期放在身边最让你心安？",
+        hint: "对应传统五行五色（木青、火红、土黄、金白、水黑）",
         options: [
-          { label: "A", text: "独自一人，戴上耳机或慢慢拍照记录光影", tags: { 独处: 2, 宁静: 2, 沉浸: 2, 水: 1 } },
-          { label: "B", text: "约上三两好友，边走边聊边打卡城市地标", tags: { 社交: 2, 热闹: 2, 开放: 1, 火: 2 } },
-          { label: "C", text: "跟着深度讲解或建筑图纸，系统梳理历史脉络", tags: { 计划: 2, 历史: 2, 秩序: 1, 金: 1 } },
-          { label: "D", text: "挑战小众险峻或冷门路线，收获独特视觉震撼", tags: { 探索: 2, 奇险: 2, 自由: 2, 火: 1 } }
+          { label: "A", text: "青绿、竹青、原木褐——温润柔和，像山林苔藓", tags: { 木: 3, 背山面水: 1, 曲水环抱: 1, 木构: 2 } },
+          { label: "B", text: "朱砂红、琥珀橙、暖金——热烈醒目，自带气场焦点", tags: { 火: 3, 中轴明堂: 2, 登高望气: 1, 皇家: 2 } },
+          { label: "C", text: "赭黄、夯土棕、青灰砖——朴实厚重，经得起岁月磨砺", tags: { 土: 3, 围合安稳: 3, 砖构: 2, 历史: 1 } },
+          { label: "D", text: "素白、月银、冷石青——克制高级，线条干脆利落", tags: { 金: 3, 中轴明堂: 2, 秩序: 2, 石构: 1 } },
+          { label: "E", text: "玄黑、黛青、水墨灰——深邃内敛，留白耐人寻味", tags: { 水: 3, 藏风聚气: 2, 曲水环抱: 2, 诗意: 2 } }
         ]
       },
       {
         id: 7,
-        dimension: "视觉与材质 · 五行意象",
-        question: "如果用一种视觉质感代表你心中的理想空间，你会选哪一种？",
-        hint: "用于辅助生成五行空间趣味标签",
+        dimension: "人际边界 · 邻里形态",
+        question: "设想你未来生活的小区或社区，你最舒服的邻里空间关系是？",
+        hint: "映射你对聚落围合度与开放度的深层偏好",
         options: [
-          { label: "A", text: "朱墙黄瓦、气势恢宏、金碧庄重", tags: { 庄严: 2, 历史: 1, 金: 2, 火: 2 } },
-          { label: "B", text: "粉墙黛瓦、倒影婆娑、温润柔和", tags: { 诗意: 2, 湖泊: 1, 水: 2, 宁静: 1 } },
-          { label: "C", text: "古木参天、青苔石阶、生机盎然", tags: { 森林: 2, 木构: 1, 木: 2, 宁静: 1 } },
-          { label: "D", text: "夯土灰砖、厚重墙垣、踏实安稳", tags: { 围合: 2, 砖构: 2, 石构: 1, 土: 2 } }
+          { label: "A", text: "独门独院、有院墙和树影隔断，彼此礼貌守界、互不打扰", tags: { 藏风聚气: 3, 金: 2, 水: 1, 独处: 2, 围合: 1 } },
+          { label: "B", text: "楼下就是充满烟火气的老街和菜市，熟人见面能随时寒暄两句", tags: { 围合安稳: 3, 土: 3, 热闹: 2, 民俗: 2, 社交: 2 } },
+          { label: "C", text: "小区里水系环绕、步行道曲折幽静，下楼散步就像逛私家花园", tags: { 曲水环抱: 3, 水: 2, 木: 2, 园林: 2, 诗意: 1 } },
+          { label: "D", text: "高层全景视野或开阔社区广场，推窗见远山大河、格局敞亮", tags: { 登高望气: 3, 火: 2, 金: 1, 开放: 2, 远眺: 2 } }
         ]
       },
       {
         id: 8,
-        dimension: "空间体验 · 动线节奏",
-        question: "你更喜欢哪种游览动线带来的心理节奏？",
-        hint: "动线类型直接关联园林、宫殿与楼阁的体验差异",
+        dimension: "决策风格 · 风险态度",
+        question: "面临一个重要的人生选择（如换城市或新方向），你的思考路径更像？",
+        hint: "决策逻辑对应五行性情与空间动线偏好",
         options: [
-          { label: "A", text: "中轴展开，层层推进，仪式感逐步拉满", tags: { 秩序: 2, 层次: 2, 庄严: 2, 金: 1 } },
-          { label: "B", text: "迂回曲折，柳暗花明，转角遇见新画面", tags: { 曲折: 2, 园林: 2, 诗意: 1, 水: 1 } },
-          { label: "C", text: "盘旋向上，步步登高，豁然开朗", tags: { 远眺: 2, 塔: 2, 楼阁: 2, 火: 2 } },
-          { label: "D", text: "街巷纵横，自由穿行，随时停下感受烟火", tags: { 自由: 2, 古城: 2, 民俗: 1, 土: 1 } }
+          { label: "A", text: "列出利弊清单、评估规则与长期回报，确保每一步都在掌控中", tags: { 金: 3, 土: 1, 中轴明堂: 2, 计划: 2, 秩序: 2 } },
+          { label: "B", text: "顺着当下直觉和机会流动走，遇到阻碍就灵活转弯，不死磕一条路", tags: { 水: 3, 曲水环抱: 2, 自由: 2, 曲折: 2 } },
+          { label: "C", text: "看这件事有没有长远成长空间，只要根基扎实就愿意耐心深耕", tags: { 木: 3, 土: 1, 背山面水: 2, 沉浸: 2 } },
+          { label: "D", text: "凭一腔热爱敢想敢冲，哪怕前路险峻，也要先站上高处看看风景", tags: { 火: 3, 登高望气: 3, 探索: 2, 奇险: 2 } }
         ]
       },
       {
         id: 9,
-        dimension: "性格倾向 · 情绪充电",
-        question: "当你感到压力大、需要“充电”时，哪个画面最能治愈你？",
-        hint: "捕捉你的内在情绪与空间共鸣点",
+        dimension: "空间直觉 · 动线与转折",
+        question: "走进一栋陌生的美术馆或大型院落，哪种内部动线最让你着迷？",
+        hint: "风水讲究“直则气散、曲则有情”或“中轴聚气”，不同人感受截然不同",
         options: [
-          { label: "A", text: "雨打芭蕉或微风吹过水面，四周静谧无人声", tags: { 宁静: 2, 独处: 2, 水: 2, 湖泊: 1 } },
-          { label: "B", text: "站在高处俯瞰大江奔流或群山连绵", tags: { 开放: 2, 远眺: 2, 河流: 1, 火: 2 } },
-          { label: "C", text: "置身千年古刹或石窟前，感受人类文明的厚重", tags: { 沉浸: 2, 历史: 2, 佛教: 1, 土: 2 } },
-          { label: "D", text: "走进充满生活气息的老街，吃一碗热腾腾的地方小吃", tags: { 热闹: 2, 社交: 1, 民俗: 2, 土: 1 } }
+          { label: "A", text: "一条笔直宏大的主通道贯穿到底，主次分明，完全不会迷路", tags: { 中轴明堂: 3, 金: 2, 秩序: 2, 庄严: 2 } },
+          { label: "B", text: "像迷宫般层层转折、移步换景，每拐一个弯都有意想不到的画面", tags: { 曲水环抱: 3, 水: 2, 木: 1, 曲折: 2, 诗意: 2 } },
+          { label: "C", text: "沿着阶梯不断盘旋攀升，越往上走视野越开阔、越有掌控感", tags: { 登高望气: 3, 火: 2, 远眺: 2, 塔: 2 } },
+          { label: "D", text: "围绕着一个宽阔的中心天井或庭院展开，无论走到哪都能看到中心", tags: { 围合安稳: 3, 藏风聚气: 2, 土: 3, 围合: 2 } }
         ]
       },
       {
         id: 10,
-        dimension: "建筑类型 · 第一眼心动",
-        question: "如果明天就能出发看一座建筑，以下哪句话最让你心动？",
-        hint: "直观匹配建筑核心原型",
+        dimension: "性格能量 · 面对突发变化",
+        question: "你精心准备了很久的一件事突然被外部变故打乱，你内心最先冒出的情绪是？",
+        hint: "情绪反应模式与五行生克调和高度相关",
         options: [
-          { label: "A", text: "“全木无钉，历经近千年风雨仍巍然屹立”", tags: { 木构: 2, 塔: 2, 秩序: 1, 金: 2 } },
-          { label: "B", text: "“半壁悬空，嵌于绝壁之上，儒释道三教合一”", tags: { 奇险: 2, 山地: 2, 探索: 2, 道教: 1, 儒家: 1 } },
-          { label: "C", text: "“以水为脉，亭台错落，把山水浓缩进一座院子”", tags: { 园林: 2, 湖泊: 2, 诗意: 2, 水: 2 } },
-          { label: "D", text: "“完整城墙围合起明清市井与晋商传奇”", tags: { 古城: 2, 围合: 2, 历史: 2, 土: 2 } }
+          { label: "A", text: "有点焦躁，但很快会冷静下来重构一套更严密的新秩序", tags: { 金: 3, 中轴明堂: 2, 计划: 2, 秩序: 1 } },
+          { label: "B", text: "先允许自己缓一缓，相信船到桥头自然直，顺势调整节奏", tags: { 水: 3, 曲水环抱: 2, 自由: 2, 宁静: 1 } },
+          { label: "C", text: "虽然心疼前期投入，但会默默扛住压力，先把眼前烂摊子稳妥收尾", tags: { 土: 3, 围合安稳: 2, 层次: 1, 历史: 1 } },
+          { label: "D", text: "干脆把它当成一次破局契机，越有挑战反而越激发斗志", tags: { 火: 3, 登高望气: 2, 探索: 2, 奇险: 2 } }
         ]
       },
       {
         id: 11,
-        dimension: "美学偏好 · 宏大与精微",
-        question: "在欣赏艺术或建筑时，你更容易被哪种美打动？",
-        hint: "判断你偏向皇家宏大叙事还是江南精微雅致",
+        dimension: "自然意象 · 梦境庇护所",
+        question: "闭上眼想象一处只属于你的理想栖居地，窗外最先浮现的自然元素是？",
+        hint: "对应传统选址中“山（靠山）、水（财气）、林（生机）、崖（奇峻）”的心理投射",
         options: [
-          { label: "A", text: "宏大壮丽、气吞山河的格局与气魄", tags: { 庄严: 2, 开放: 2, 皇家: 2, 火: 1, 金: 1 } },
-          { label: "B", text: "精巧雅致、细节考究的窗棂与借景", tags: { 诗意: 2, 曲折: 2, 人文: 2, 木: 1, 水: 1 } },
-          { label: "C", text: "苍凉神秘、穿越丝路与千年的历史沧桑", tags: { 沙漠: 2, 历史遗址: 2, 沉浸: 2, 土: 2 } },
-          { label: "D", text: "因地制宜、顺应自然地势的巧思与奇观", tags: { 奇险: 2, 山地: 2, 探索: 2, 木: 1 } }
+          { label: "A", text: "身后是郁郁葱葱的大山，面前是一片平静宽阔的湖泊", tags: { 背山面水: 3, 木: 2, 水: 2, 山地: 2, 湖泊: 2 } },
+          { label: "B", text: "一条清澈蜿蜒的小溪绕着屋前屋后流淌，两岸垂柳石桥", tags: { 曲水环抱: 3, 水: 3, 湖泊: 1, 诗意: 2 } },
+          { label: "C", text: "大江大河在脚下奔涌，或是立于悬崖群峰之上俯瞰云海", tags: { 登高望气: 3, 火: 2, 金: 1, 河流: 2, 奇险: 2 } },
+          { label: "D", text: "苍茫辽阔的黄土高原、大漠戈壁，或是厚实稳重的古城平川", tags: { 围合安稳: 3, 土: 3, 沙漠: 2, 历史遗址: 2 } }
         ]
       },
       {
         id: 12,
-        dimension: "旅行收获 · 理想记忆",
-        question: "结束一趟建筑文化之旅后，你最希望带回怎样的记忆？",
-        hint: "决定最终推荐理由的侧重点",
+        dimension: "空间安全感 · 入口缓冲",
+        question: "如果自己盖一座带院子的房子，你会在大门和客厅之间怎么设计过渡？",
+        hint: "对应传统风水中的“影壁挡煞、曲径缓冲”与“开阔明堂”之别",
         options: [
-          { label: "A", text: "内心彻底沉静下来，收获一段不被打扰的独处时光", tags: { 独处: 2, 宁静: 2, 沉浸: 2, 水: 1, 藏风聚气: 1 } },
-          { label: "B", text: "拍出极具震撼力的建筑大片，感受古人的工程奇迹", tags: { 探索: 2, 奇险: 1, 木构: 2, 金: 2, 登高望气: 1 } },
-          { label: "C", text: "读懂背后的朝代兴衰与文化脉络，增长见识", tags: { 历史: 2, 计划: 2, 人文: 2, 土: 1, 中轴明堂: 1 } },
-          { label: "D", text: "体验了当地风土人情，留下鲜活温暖的烟火记忆", tags: { 民俗: 2, 热闹: 2, 社交: 2, 火: 1, 围合安稳: 1 } }
+          { label: "A", text: "设一道精致的影壁或竹林小径，让外面的喧嚣拐个弯再进来", tags: { 藏风聚气: 3, 曲水环抱: 2, 木: 2, 宁静: 2, 园林: 1 } },
+          { label: "B", text: "留出一个方正宽敞的大前院（明堂），大门正对正厅，敞亮大气", tags: { 中轴明堂: 3, 金: 2, 土: 1, 开放: 2, 庄严: 2 } },
+          { label: "C", text: "把房子垫高做高台石阶，步步登高入户，站门口就能远眺四方", tags: { 登高望气: 3, 火: 2, 远眺: 2, 楼阁: 1 } },
+          { label: "D", text: "外墙修得厚实高大，进门后却是温暖热闹、四面围合的大合院", tags: { 围合安稳: 3, 土: 3, 围合: 2, 民俗: 1 } }
         ]
       },
       {
         id: 13,
-        dimension: "风水选址 · 靠山与前坪",
-        question: "如果你要为自己选一处长住的宅院，你最看重哪种地势格局？",
-        hint: "对应传统堪舆中“负阴抱阳、背山面水”的选址直觉",
+        dimension: "社交角色 · 聚会状态",
+        question: "在一场十几人的朋友聚会里，你通常扮演哪种角色？",
+        hint: "社交能量流向决定你更适合“聚气收束”还是“外放开阔”的空间",
         options: [
-          { label: "A", text: "背靠连绵青山作依靠，面前有开阔水面或湖泊", tags: { 背山面水: 3, 山地: 2, 湖泊: 2, 木: 1, 水: 1 } },
-          { label: "B", text: "四面有山林或高墙环抱，风平浪静、安全感拉满", tags: { 藏风聚气: 3, 围合: 2, 森林: 1, 宁静: 2, 土: 1 } },
-          { label: "C", text: "前方广场（明堂）宽阔方正，左右对称、视野端正", tags: { 中轴明堂: 3, 秩序: 2, 庄严: 2, 开放: 1, 金: 2 } },
-          { label: "D", text: "居高临下，俯瞰大江长河或苍茫群峰，气势非凡", tags: { 登高望气: 3, 远眺: 2, 奇险: 1, 河流: 1, 火: 2 } }
+          { label: "A", text: "温和的倾听者，总能敏锐察觉谁被冷落并悄悄照顾对方", tags: { 木: 3, 仁: 2, 藏风聚气: 1, 宁静: 1 } },
+          { label: "B", text: "活跃的气氛担当，聊起感兴趣的话题眼睛发亮、感染力十足", tags: { 火: 3, 礼: 2, 登高望气: 1, 热闹: 2, 社交: 2 } },
+          { label: "C", text: "靠谱的后勤大管家，提前订好场地、把控时间，大家有你很安心", tags: { 土: 3, 信: 2, 围合安稳: 2, 计划: 2 } },
+          { label: "D", text: "安静坐在边缘观察全局，偶尔说出一两句一针见血的洞察", tags: { 水: 2, 金: 2, 智: 2, 独处: 2, 沉浸: 1 } }
         ]
       },
       {
         id: 14,
-        dimension: "风水空间 · 水势与气脉",
-        question: "以下哪一种“水”与建筑的相处方式，最让你觉得灵动舒服？",
-        hint: "传统风水讲究“山管人丁水管财”，水脉形态深刻影响空间气场",
+        dimension: "美学直觉 · 器物材质",
+        question: "如果让你挑一件长期放在案头把玩或陪伴的器物，你第一眼会选？",
+        hint: "材质触感直接呼应五行属性与建筑营造材料",
         options: [
-          { label: "A", text: "蜿蜒活水绕院穿村，化作月沼与池塘静静聚气", tags: { 曲水环抱: 3, 湖泊: 2, 曲折: 2, 诗意: 2, 水: 2 } },
-          { label: "B", text: "开阔大湖在建筑正前方舒展开来，倒映山影与天光", tags: { 背山面水: 2, 湖泊: 2, 开放: 2, 皇家: 1, 水: 2 } },
-          { label: "C", text: "大江大河奔涌而过，站在高处听涛观澜", tags: { 登高望气: 2, 河流: 2, 远眺: 2, 自由: 1, 火: 2 } },
-          { label: "D", text: "不必临水，更爱大漠戈壁或黄土城垣的苍厚干爽", tags: { 围合安稳: 2, 沙漠: 2, 历史遗址: 2, 土: 2 } }
+          { label: "A", text: "温润细腻、带着天然年轮与木香的榫卯木雕或竹器", tags: { 木: 3, 木构: 2, 藏风聚气: 1, 人文: 1 } },
+          { label: "B", text: "棱角清晰、线条冷峻、经久不变形的青铜或金属摆件", tags: { 金: 3, 中轴明堂: 2, 秩序: 2, 塔: 1 } },
+          { label: "C", text: "质朴粗粝、带着窑变温度的紫砂陶壶或石雕印章", tags: { 土: 3, 围合安稳: 2, 石构: 2, 砖构: 1, 历史: 1 } },
+          { label: "D", text: "晶莹通透、光影流动的琉璃水盂或青瓷茶盏", tags: { 水: 3, 曲水环抱: 2, 诗意: 2, 湖泊: 1 } }
         ]
       },
       {
         id: 15,
-        dimension: "空间入口 · 过渡与仪式",
-        question: "进入一座心仪的建筑群时，你更偏爱哪种入口体验？",
-        hint: "反映你对“障景缓冲”与“直入明堂”的气场偏好",
+        dimension: "环境声景 · 听觉共鸣",
+        question: "下雨天待在室内，哪一种环境声音最容易让你瞬间进入心流？",
+        hint: "听觉偏好反映你对空间静谧度与气场流动的敏感度",
         options: [
-          { label: "A", text: "先经影壁、曲廊或山门转折，让心绪慢慢沉静下来", tags: { 藏风聚气: 2, 曲折: 2, 宁静: 2, 园林: 1, 木: 1 } },
-          { label: "B", text: "穿过层层高大城门与御道，庄重感步步升级", tags: { 中轴明堂: 3, 秩序: 2, 庄严: 2, 层次: 2, 金: 2 } },
-          { label: "C", text: "沿石阶或山路攀援而上，越过险处忽见奇观", tags: { 登高望气: 2, 奇险: 2, 山地: 2, 探索: 2, 火: 1 } },
-          { label: "D", text: "直接步入热闹的城门牌坊，融入人间烟火街市", tags: { 围合安稳: 2, 古城: 2, 热闹: 2, 民俗: 2, 土: 1 } }
+          { label: "A", text: "雨点敲打树叶与青瓦的沙沙声，伴着远处隐约的松涛", tags: { 木: 2, 藏风聚气: 3, 森林: 2, 宁静: 2, 佛教: 1 } },
+          { label: "B", text: "雨水滴落池塘水面或檐下水渠的叮咚回响，清脆灵动", tags: { 水: 3, 曲水环抱: 3, 湖泊: 2, 诗意: 2 } },
+          { label: "C", text: "厚重门窗把风雨隔在外面，室内安静沉稳，只有淡淡茶水沸腾声", tags: { 土: 2, 金: 1, 围合安稳: 3, 围合: 2, 沉浸: 2 } },
+          { label: "D", text: "站在高处敞廊看倾盆大雨横扫江面或群山，痛快淋漓", tags: { 火: 3, 登高望气: 3, 开放: 2, 河流: 1, 自由: 2 } }
         ]
       },
       {
         id: 16,
-        dimension: "光影与朝向 · 负阴抱阳",
-        question: "一天之中，你最想在哪个时段、哪种光线下逛古建筑？",
-        hint: "古建筑讲究坐北朝南与光影节奏",
+        dimension: "价值取向 · 内在驱动",
+        question: "以下五个词中，哪一个最接近你内心深处最看重的人生准则？",
+        hint: "直接对应传统文化中的五常心性（仁、礼、信、义、智）",
         options: [
-          { label: "A", text: "清晨薄雾未散时，水汽氤氲、光影柔和清冷", tags: { 曲水环抱: 2, 宁静: 2, 独处: 2, 诗意: 1, 水: 2 } },
-          { label: "B", text: "正午阳光洒满宽阔庭院，屋檐投影清晰利落", tags: { 中轴明堂: 2, 秩序: 2, 开放: 2, 金: 2, 火: 1 } },
-          { label: "C", text: "午后林荫斑驳，光柱斜照进幽深古殿或石窟", tags: { 藏风聚气: 2, 森林: 1, 沉浸: 2, 佛教: 2, 木: 1 } },
-          { label: "D", text: "黄昏日落与华灯初上时，看飞檐剪影与万家灯火", tags: { 登高望气: 2, 热闹: 1, 远眺: 2, 火: 2, 土: 1 } }
+          { label: "A", text: "「仁与生机」——温柔包容，像草木一样持续生长与滋养他人", tags: { 木: 3, 仁: 3, 背山面水: 1, 森林: 1 } },
+          { label: "B", text: "「礼与光热」——光明磊落，活出热烈格局与向上的仪式感", tags: { 火: 3, 礼: 3, 中轴明堂: 2, 皇家: 1 } },
+          { label: "C", text: "「信与厚德」——言出必行，像大地一样沉稳可靠、承载万物", tags: { 土: 3, 信: 3, 围合安稳: 2, 历史: 2 } },
+          { label: "D", text: "「义与规矩」——原则分明，是非清晰、果断干脆不拖泥带水", tags: { 金: 3, 义: 3, 中轴明堂: 2, 秩序: 2 } },
+          { label: "E", text: "「智与通透」——顺势而为，洞悉规律却不执着于单一形式", tags: { 水: 3, 智: 3, 曲水环抱: 2, 自由: 2 } }
         ]
       },
       {
         id: 17,
-        dimension: "建筑尺度 · 包裹与释放",
-        question: "在以下四种空间尺度中，哪一种最容易给你带来能量？",
-        hint: "不同尺度对应不同的心理安全区与气场结构",
+        dimension: "数字与节律 · 心理偏好",
+        question: "在日常排版、选楼层或做计划时，你对数字和节律有哪种微妙直觉？",
+        hint: "呼应河图洛书五行数理意象（水1·6、火2·7、木3·8、金4·9、土5·10）",
         options: [
-          { label: "A", text: "尺度亲切的小庭院、天井与水榭，触手可及", tags: { 曲水环抱: 2, 园林: 2, 古村落: 2, 独处: 1, 水: 1 } },
-          { label: "B", text: "宏阔壮观的大殿与宽广丹陛，让人心生敬畏", tags: { 中轴明堂: 2, 皇家: 2, 庄严: 2, 历史: 1, 金: 2 } },
-          { label: "C", text: "高耸入云或悬于峭壁的垂直空间，带来视觉震撼", tags: { 登高望气: 3, 塔: 2, 奇险: 2, 探索: 2, 火: 2 } },
-          { label: "D", text: "城墙合围、巷道纵横的完整聚落，厚实且有归属感", tags: { 围合安稳: 3, 围合: 2, 古城: 2, 砖构: 1, 土: 2 } }
+          { label: "A", text: "偏爱 3、8 这类舒展生长的节律，喜欢有枝叶延展感的布局", tags: { 木: 3, 藏风聚气: 1, 园林: 1, 木构: 1 } },
+          { label: "B", text: "偏爱 2、7 这类灵动跃升的节律，喜欢高光聚焦的视觉中心", tags: { 火: 3, 登高望气: 2, 楼阁: 1 } },
+          { label: "C", text: "偏爱 5、10 这类居中圆满的节律，追求四平八稳、不偏不倚", tags: { 土: 3, 围合安稳: 2, 中轴明堂: 1 } },
+          { label: "D", text: "偏爱 4、9 这类四方齐整或极数格局，追求结构精准与庄重", tags: { 金: 3, 中轴明堂: 2, 秩序: 2, 庄严: 1 } },
+          { label: "E", text: "偏爱 1、6 这类纯粹顺滑的节律，追求流动通畅、化繁为简", tags: { 水: 3, 曲水环抱: 2, 独处: 1, 宁静: 1 } }
         ]
       },
       {
         id: 18,
-        dimension: "环境声音 · 听觉氛围",
-        question: "闭上眼睛想象你身处理想古建中，耳边最想听到什么声音？",
-        hint: "声音环境与空间的围合度、开敞度密切相关",
+        dimension: "心理盲区 · 能量补足",
+        question: "你觉得自己最近的状态，最需要一种怎样的环境气场来“平衡补足”？",
+        hint: "传统风水讲究“补偏救弊”，选对空间气场能调和心境",
         options: [
-          { label: "A", text: "松涛阵阵、古刹钟声与山涧泉鸣", tags: { 藏风聚气: 2, 山地: 2, 森林: 2, 佛教: 1, 木: 2 } },
-          { label: "B", text: "屋檐滴雨、微风穿廊与池塘锦鲤轻跃", tags: { 曲水环抱: 2, 宁静: 2, 诗意: 2, 湖泊: 1, 水: 2 } },
-          { label: "C", text: "高处劲风呼啸，或是大江拍岸的雄浑声响", tags: { 登高望气: 2, 开放: 2, 河流: 1, 奇险: 1, 火: 2 } },
-          { label: "D", text: "青石板脚步声、商铺吆喝与地道方言交谈", tags: { 围合安稳: 2, 热闹: 2, 民俗: 2, 社交: 2, 土: 2 } }
+          { label: "A", text: "最近心浮气躁，亟需一处背山面水、藏风静心的幽谷或古院沉淀", tags: { 藏风聚气: 3, 背山面水: 2, 水: 2, 木: 1, 宁静: 2, 独处: 2 } },
+          { label: "B", text: "最近觉得被日常困住，急需登高望远或面对大江峭壁彻底打开格局", tags: { 登高望气: 3, 火: 2, 金: 1, 远眺: 2, 奇险: 2, 自由: 2 } },
+          { label: "C", text: "最近思绪散乱缺乏定力，想置身中轴严整、秩序强大的宏大空间收心", tags: { 中轴明堂: 3, 金: 2, 土: 1, 秩序: 2, 庄严: 2, 计划: 1 } },
+          { label: "D", text: "最近觉得孤单疏离，想走进水脉环绕或充满烟火人情的聚落感受温度", tags: { 围合安稳: 3, 曲水环抱: 2, 土: 2, 民俗: 2, 热闹: 2 } }
         ]
       },
       {
         id: 19,
-        dimension: "性格特质 · 边界感",
-        question: "在日常工作或学习中，你更偏好怎样的环境秩序？",
-        hint: "心理边界感往往直接投射到对建筑格局的偏好",
+        dimension: "空间尺度 · 敬畏与亲密",
+        question: "面对以下四种截然不同的空间氛围，哪一种最容易让你瞬间安静下来？",
+        hint: "测试你更容易与宏大礼制、幽深宗教还是精微山水产生共振",
         options: [
-          { label: "A", text: "条理分明、规则清晰、每件事都有明确归位", tags: { 中轴明堂: 2, 秩序: 2, 计划: 2, 金: 2 } },
-          { label: "B", text: "松弛灵动、留有余白，允许灵感在转角自然发生", tags: { 曲水环抱: 2, 曲折: 2, 自由: 2, 诗意: 1, 水: 2 } },
-          { label: "C", text: "独立安静、不被频繁打扰的专属角落", tags: { 藏风聚气: 2, 独处: 2, 围合: 1, 沉浸: 2, 木: 1 } },
-          { label: "D", text: "充满变化与挑战，喜欢站在全局视角把控方向", tags: { 登高望气: 2, 探索: 2, 开放: 2, 远眺: 1, 火: 2 } }
+          { label: "A", text: "立于宏阔广场中央，仰望高大巍峨的对称殿宇与无遮挡的天空", tags: { 中轴明堂: 3, 金: 2, 火: 1, 皇家: 2, 庄严: 2 } },
+          { label: "B", text: "步入深山古刹或幽暗石窟，看一束天光落在历经千年的造像上", tags: { 藏风聚气: 3, 土: 2, 木: 1, 佛教: 2, 沉浸: 2 } },
+          { label: "C", text: "坐在临水小亭里，看粉墙漏窗把远处的山影和竹影框成一幅画", tags: { 曲水环抱: 3, 水: 2, 木: 2, 园林: 2, 人文: 2 } },
+          { label: "D", text: "沿着陡峭山脊或绝壁栈道前行，脚下深谷、眼前群山连绵", tags: { 登高望气: 3, 火: 2, 金: 1, 奇险: 2, 探索: 2 } }
         ]
       },
       {
         id: 20,
-        dimension: "自然借景 · 窗外视野",
-        question: "推开古建筑的一扇木窗，你最期待映入眼帘的画面是？",
-        hint: "对应传统建筑“借景”与“对景”的审美取向",
+        dimension: "堪舆终选 · 气场归属",
+        question: "最后一题：如果让你用一句话形容你最向往的理想天地，你会选？",
+        hint: "综合锁定你的本命契合风水格局",
         options: [
-          { label: "A", text: "一池碧水、几竿翠竹与远处若隐若现的古塔", tags: { 曲水环抱: 2, 园林: 2, 湖泊: 2, 人文: 2, 水: 2 } },
-          { label: "B", text: "层峦叠嶂的青山与云雾缭绕的峡谷峭壁", tags: { 背山面水: 2, 山地: 2, 奇险: 2, 木: 2 } },
-          { label: "C", text: "连绵起伏的灰瓦屋脊与笔直规整的古城街巷", tags: { 围合安稳: 2, 古城: 2, 秩序: 1, 历史: 2, 土: 2 } },
-          { label: "D", text: "一眼望不到边的辽阔平原、大河或无垠戈壁", tags: { 登高望气: 2, 沙漠: 1, 开放: 2, 远眺: 2, 火: 1 } }
-        ]
-      },
-      {
-        id: 21,
-        dimension: "文化共鸣 · 精神寄托",
-        question: "以下哪一种传统哲学意境，最能引起你的内心共鸣？",
-        hint: "不同思想体系塑造了截然不同的建筑风水与空间形态",
-        options: [
-          { label: "A", text: "“天人合一、山水清音”的文人隐逸情怀", tags: { 曲水环抱: 2, 诗意: 2, 人文: 2, 园林: 1, 水: 2 } },
-          { label: "B", text: "“礼乐秩序、居中守正”的宏大礼制气象", tags: { 中轴明堂: 3, 庄严: 2, 秩序: 2, 皇家: 2, 金: 2 } },
-          { label: "C", text: "“禅意空灵、清净内省”的出世修行境界", tags: { 藏风聚气: 2, 佛教: 2, 宁静: 2, 独处: 2, 木: 2 } },
-          { label: "D", text: "“顺势借力、道法自然”的奇险营造智慧", tags: { 登高望气: 2, 道教: 2, 奇险: 2, 探索: 2, 火: 1 } }
-        ]
-      },
-      {
-        id: 22,
-        dimension: "季节偏好 · 气候氛围",
-        question: "如果只能挑一个季节去探访古建筑，你会选什么时候？",
-        hint: "气候与季节色彩与建筑材质、五行意象相呼应",
-        options: [
-          { label: "A", text: "烟雨蒙蒙的江南春季，草木初萌、湿润温柔", tags: { 曲水环抱: 2, 森林: 1, 湖泊: 1, 木: 2, 水: 2 } },
-          { label: "B", text: "秋高气爽的北方深秋，蓝天衬红墙、银杏落满阶", tags: { 中轴明堂: 2, 历史: 2, 秩序: 1, 金: 2, 土: 1 } },
-          { label: "C", text: "晴空万里的盛夏傍晚，江风拂面、晚霞满天", tags: { 登高望气: 2, 开放: 2, 河流: 1, 热闹: 1, 火: 2 } },
-          { label: "D", text: "静谧苍茫的冬日晴雪，飞檐覆雪、万籁俱寂", tags: { 藏风聚气: 2, 宁静: 2, 沉浸: 2, 独处: 2, 金: 1 } }
-        ]
-      },
-      {
-        id: 23,
-        dimension: "旅行节奏 · 停留深度",
-        question: "面对一处体量庞大的古建筑群，你通常会怎么分配时间？",
-        hint: "区分全局打卡型与局部沉浸型体验",
-        options: [
-          { label: "A", text: "提前做好攻略，按中轴和年代顺序完整走完核心点位", tags: { 中轴明堂: 2, 计划: 2, 秩序: 2, 历史: 1, 金: 1 } },
-          { label: "B", text: "不赶景点，挑一两处最舒服的亭廊或水岸坐着发呆半天", tags: { 藏风聚气: 2, 独处: 2, 宁静: 2, 沉浸: 2, 水: 2 } },
-          { label: "C", text: "专找偏僻角落、老匠人痕迹或制高点去发现隐藏视角", tags: { 登高望气: 2, 探索: 2, 自由: 2, 奇险: 1, 木构: 1 } },
-          { label: "D", text: "放慢脚步在附近老街住上一晚，体验清晨和夜晚的温差", tags: { 围合安稳: 2, 古村落: 2, 古城: 2, 民俗: 2, 土: 2 } }
-        ]
-      },
-      {
-        id: 24,
-        dimension: "建筑构件 · 细节偏爱",
-        question: "拍照记录古建筑时，你的镜头最常对准哪一类局部细节？",
-        hint: "从微观审美反推最契合的建筑结构类型",
-        options: [
-          { label: "A", text: "层叠繁复的木构斗拱与高耸飞檐", tags: { 木构: 2, 塔: 2, 楼阁: 1, 秩序: 1, 金: 2 } },
-          { label: "B", text: "造型各异的漏窗、月洞门与水面廊桥倒影", tags: { 曲水环抱: 2, 园林: 2, 诗意: 2, 曲折: 1, 水: 2 } },
-          { label: "C", text: "斑驳厚重的砖石城墙、马头墙与雕花门楼", tags: { 围合安稳: 2, 砖构: 2, 古城: 1, 古村落: 1, 土: 2 } },
-          { label: "D", text: "岩壁上的千年石窟造像、彩绘壁画或凌空栈道", tags: { 藏风聚气: 1, 石构: 2, 奇险: 2, 佛教: 2, 沉浸: 2 } }
-        ]
-      },
-      {
-        id: 25,
-        dimension: "综合直觉 · 灵魂共鸣",
-        question: "最后一题：如果此刻有一座建筑能成为你的“精神庇护所”，它更像？",
-        hint: "综合锁定你最核心的空间与风水格局诉求",
-        options: [
-          { label: "A", text: "藏在青山绿水间、曲径通幽的清雅院落或古刹", tags: { 背山面水: 2, 藏风聚气: 2, 宁静: 2, 独处: 2, 木: 2 } },
-          { label: "B", text: "坐北朝南、格局端正、自带磅礴气场的宫殿或皇家名园", tags: { 中轴明堂: 3, 皇家: 2, 庄严: 2, 层次: 2, 金: 2 } },
-          { label: "C", text: "临江据险或悬于绝壁、能让人瞬间打开格局的登高名胜", tags: { 登高望气: 3, 远眺: 2, 奇险: 2, 自由: 2, 火: 2 } },
-          { label: "D", text: "水脉环抱或城垣守护、承载数百年人间温情的古城古村", tags: { 曲水环抱: 2, 围合安稳: 2, 民俗: 2, 历史: 2, 土: 2 } }
+          { label: "A", text: "“背靠青山心有定，前临碧水气自清”", tags: { 背山面水: 3, 木: 2, 水: 2, 山地: 1, 湖泊: 1 } },
+          { label: "B", text: "“中轴守正明堂阔，天圆地方礼乐明”", tags: { 中轴明堂: 3, 金: 2, 火: 1, 秩序: 2, 庄严: 2 } },
+          { label: "C", text: "“曲水回廊藏诗意，深山幽谷聚清风”", tags: { 曲水环抱: 2, 藏风聚气: 3, 水: 2, 木: 2, 宁静: 2 } },
+          { label: "D", text: "“据险登高吞江海，厚土围合守烟火”", tags: { 登高望气: 2, 围合安稳: 2, 土: 2, 火: 2, 探索: 1, 民俗: 1 } }
         ]
       }
     ];
@@ -1435,43 +1400,148 @@
     ];
 
     const WUXING_META = {
-      金: { title: "金 · 秩序与结构", keywords: "秩序、结构、规则、清晰", desc: "你欣赏清晰的空间逻辑、中轴礼制或精密的营造结构，偏爱克制而有力的建筑美学。" },
-      木: { title: "木 · 自然与生机", keywords: "自然、生长、绿植、生命力", desc: "你向往与山林共生的建筑空间，木构温润与草木葱郁最能让你卸下疲惫。" },
-      水: { title: "水 · 流动与诗意", keywords: "流动、柔和、静谧、临水", desc: "你对柔和、静谧、曲径通幽的临水空间格外敏感，偏爱一步一景的东方诗意。" },
-      火: { title: "火 · 活力与登临", keywords: "活力、视觉焦点、热烈、开放", desc: "你偏爱开阔视野、视觉张力与鲜活能量，登高远眺或奇险地标最能点燃你的热情。" },
-      土: { title: "土 · 沉稳与厚重", keywords: "稳定、厚重、沉稳、围合", desc: "你偏爱有历史纵深与围合安全感的空间，古城街巷、厚重城垣或大漠石窟最让你沉浸。" }
+      木: {
+        title: "木 · 生发与仁和",
+        direction: "东方",
+        numbers: "3、8",
+        zang: "肝",
+        fu: "胆",
+        virtue: "仁",
+        color: "青",
+        tiangan: "甲乙",
+        dizhi: "寅卯",
+        generates: "火",
+        generatedBy: "水",
+        keywords: "生发、温润、自然、条达",
+        desc: "木主仁，性舒展条达。你内心有温和的生长力与共情力，厌恶冰冷压抑的硬质空间，在草木葱郁、依山林而建或纯木构建筑中气场最为舒畅。",
+        fengshuiAdvice: "依据传统五行「水生木」之理，你最适合背靠青翠山林（木）、前有活水池塘或溪流滋养（水）的风水格局；青绿、原木色调与东方朝向空间最能助你聚气舒心。"
+      },
+      火: {
+        title: "火 · 光明与礼秩",
+        direction: "南方",
+        numbers: "2、7",
+        zang: "心",
+        fu: "小肠",
+        virtue: "礼",
+        color: "红",
+        tiangan: "丙丁",
+        dizhi: "巳午",
+        generates: "土",
+        generatedBy: "木",
+        keywords: "光明、向上、开阔、视觉焦点",
+        desc: "火主礼，性炎上光明。你自带行动力、热情与全局视野，偏爱高耸醒目、采光通透、可登高望远或自带宏大仪式感的建筑空间。",
+        fengshuiAdvice: "依据传统五行「木生火」之理，你最契合坐北朝南采光充沛、地势高亢或临江登临（登高望气）的风水格局；朱红暖色与开阔南方明堂最能点燃你的能量。"
+      },
+      土: {
+        title: "土 · 沉稳与信厚",
+        direction: "中央",
+        numbers: "5、10",
+        zang: "脾",
+        fu: "胃",
+        virtue: "信",
+        color: "黄",
+        tiangan: "戊己",
+        dizhi: "辰戌丑未",
+        generates: "金",
+        generatedBy: "火",
+        keywords: "承载、厚重、居中、围合安稳",
+        desc: "土主信，性敦厚承载。你踏实可靠、重承诺与归属感，对轻飘杂乱的环境天然排斥，在城墙围合、四合院落、夯土巨构或深厚历史聚落中极有安全感。",
+        fengshuiAdvice: "依据传统五行「火生土」之理，你最适合居中守正、四方围合（如四水归堂、龟城格局或大漠崖壁）的厚重选址；赭黄、青砖灰瓦与温暖向阳的庭院最能稳固你的气场。"
+      },
+      金: {
+        title: "金 · 秩序与义断",
+        direction: "西方",
+        numbers: "4、9",
+        zang: "肺",
+        fu: "大肠",
+        virtue: "义",
+        color: "白",
+        tiangan: "庚辛",
+        dizhi: "申酉",
+        generates: "水",
+        generatedBy: "土",
+        keywords: "秩序、结构、清晰、中轴肃穆",
+        desc: "金主义，性刚健肃整。你原则清晰、重视逻辑与边界感，欣赏精准的比例、严谨的中轴礼制与巧夺天工的结构力学，不喜拖泥带水。",
+        fengshuiAdvice: "依据传统五行「土生金」之理，你最契合中轴对称、明堂方正、高台基座稳承地气的礼制与高塔格局；素白、石青与轮廓利落的建筑空间最能帮你凝神聚气。"
+      },
+      水: {
+        title: "水 · 灵动与智润",
+        direction: "北方",
+        numbers: "1、6",
+        zang: "肾",
+        fu: "膀胱",
+        virtue: "智",
+        color: "黑",
+        tiangan: "壬癸",
+        dizhi: "亥子",
+        generates: "木",
+        generatedBy: "金",
+        keywords: "流动、深邃、曲折、静谧留白",
+        desc: "水主智，性润下通透。你思维敏锐、善于顺势变通且需要高质量的独处思考，偏爱曲径通幽、以水为脉、留白含蓄的东方空间气场。",
+        fengshuiAdvice: "依据传统五行「金生水」之理，你最契合曲水环抱、引水入园或深山清泉绕寺的风水格局；黛青、水墨黑白色调与柔和转折的廊桥水岸最能滋养你的灵感。"
+      }
     };
 
     const FENGSHUI_META = {
       背山面水: {
-        title: "背山面水 · 依山观湖型格局",
-        keywords: "有靠有照 · 山环水抱",
-        desc: "你潜意识里看重“背后有依靠、面前有视野”的稳定感，背倚山峦、面朝开阔湖水的建筑选址最能让你身心放松。"
+        title: "背山面水 · 负阴抱阳格局",
+        keywords: "主山有靠 · 碧水照堂",
+        desc: "传统堪舆中最经典的理想选址形制：背后依托高大山脉（玄武靠山）抵御寒风、稳固心理后盾，前方临宽阔湖面或溪水（朱雀明堂）纳气聚财，动静平衡、收放自如。",
+        elements: [
+          { label: "靠山（玄武）", value: "背倚主山或高林，提供稳固依托" },
+          { label: "明堂（朱雀）", value: "前临开阔湖面或平川，纳阳气" },
+          { label: "性格调和", value: "兼顾内心安全感与开阔视野" }
+        ]
       },
       藏风聚气: {
-        title: "藏风聚气 · 幽谷静院型格局",
-        keywords: "山林护持 · 内敛蓄能",
-        desc: "你偏爱外有屏障、内有静气的包裹式空间，山谷古寺、深院回廊或崖壁内敛结构最能帮你隔绝外界干扰、恢复内在能量。"
+        title: "藏风聚气 · 幽谷静院格局",
+        keywords: "山环林护 · 内敛蓄能",
+        desc: "《葬书》云“气乘风则散，界水则止”。此格局借助群山环抱、茂林屏障或幽深院墙阻挡直冲气流，让温和生气在建筑内部缓缓回旋停驻，极利静心内省与恢复精力。",
+        elements: [
+          { label: "砂山护持", value: "三面环抱或林木屏蔽，避风守静" },
+          { label: "气场流向", value: "缓冲入户、层层收束，不散不冲" },
+          { label: "性格调和", value: "隔绝外界纷扰，滋养深度独处力" }
+        ]
       },
       中轴明堂: {
-        title: "中轴明堂 · 负阴抱阳礼制格局",
-        keywords: "居中守正 · 明堂开阔",
-        desc: "你对空间秩序与清晰边界有天然好感，坐北朝南、中轴对称且前坪（明堂）方正开阔的建筑格局最能给你踏实与力量。"
+        title: "中轴明堂 · 居中守正格局",
+        keywords: "坐北朝南 · 礼制威仪",
+        desc: "以严整的南北中轴线统领全局，前设宽阔方正的露天明堂广场汇聚天地阳气，左右配殿对称呼应（左青龙、右白虎），以清晰宏大的空间秩序安定心神。",
+        elements: [
+          { label: "轴线秩序", value: "居中守正、左右对称，主次分明" },
+          { label: "明堂格局", value: "前坪宽广方正，聚气纳吉" },
+          { label: "性格调和", value: "强化条理定力与宏大格局观" }
+        ]
       },
       曲水环抱: {
-        title: "曲水环抱 · 灵动导气园林格局",
-        keywords: "曲径有情 · 活水穿流",
-        desc: "相比一览无余的直线动线，你更偏爱婉转流动的水脉与步移景异的转折空间，池塘、水圳与漏窗借景最能触发你的共鸣。"
+        title: "曲水环抱 · 玉带导气格局",
+        keywords: "直则气散 · 曲则有情",
+        desc: "不以宏大体量取胜，而讲究“水曲有情、廊转生景”。通过蜿蜒水圳、池塘、曲桥与漏窗引导气流与视线柔和流转，将自然山水浓缩为可游可居的灵动微气候。",
+        elements: [
+          { label: "水脉形态", value: "活水穿流或玉带环腰，聚润生气" },
+          { label: "空间节奏", value: "障景缓冲、步移景异，婉转不直冲" },
+          { label: "性格调和", value: "舒缓紧绷神经，激发细腻诗意灵感" }
+        ]
       },
       登高望气: {
-        title: "登高望气 · 临江据险开阔格局",
-        keywords: "据高临远 · 气象万千",
-        desc: "你不喜欢被局促边界束缚，站在高塔、名楼或绝壁栈道上俯瞰江河群山的开敞气势，最能点燃你的探索欲与灵感。"
+        title: "登高望气 · 据险临远格局",
+        keywords: "高台镇岳 · 纳江山之气",
+        desc: "借山巅、城台、绝壁或高塔之势拔地而起，打破封闭边界，以俯瞰大江奔流或千里平川的开敞势能镇守一方地气，最适合渴望突破束缚、向外拓展的探索者。",
+        elements: [
+          { label: "地势势能", value: "踞高台山脊或临江峭壁，气势雄浑" },
+          { label: "视野朝向", value: "四面通透远眺，吞吐山河气象" },
+          { label: "性格调和", value: "驱散局促压抑，提振自信与行动力" }
+        ]
       },
       围合安稳: {
-        title: "围合安稳 · 城垣四水归堂格局",
-        keywords: "厚土守望 · 烟火聚财",
-        desc: "你钟情于城墙环抱、院落方正的传统聚落安全感，注重历史纵深与鲜活的人间烟火，厚重砖石与街巷肌理让你倍感亲切。"
+        title: "围合安稳 · 四水归堂聚落格局",
+        keywords: "外闭内敞 · 厚土聚财",
+        desc: "外以厚重城墙、夯土巨壁或高大马头墙形成坚实防御与避风外壳，内以院落天井承接天光雨水（四水归堂），在稳固的群体秩序中孕育温暖绵长的人间烟火。",
+        elements: [
+          { label: "围合护城", value: "砖石城垣或夯土厚壁，稳固安澜" },
+          { label: "内院聚气", value: "天井合院向心凝聚，聚财聚人" },
+          { label: "性格调和", value: "给予踏实归属感与深厚历史依托" }
+        ]
       }
     };
 
@@ -1604,57 +1674,51 @@
         });
       });
 
-      const wuxingKeys = ["金", "木", "水", "火", "土"];
+      const wuxingKeys = ["木", "火", "土", "金", "水"];
       const fengshuiKeys = ["背山面水", "藏风聚气", "中轴明堂", "曲水环抱", "登高望气", "围合安稳"];
+      const wuchangKeys = ["仁", "礼", "信", "义", "智"];
 
-      let dominantWuxing = "水";
-      let maxWx = -1;
-      wuxingKeys.forEach((k) => {
-        const val = tagScores[k] || 0;
-        if (val > maxWx) {
-          maxWx = val;
-          dominantWuxing = k;
-        }
-      });
+      const wuxingRanking = wuxingKeys
+        .map((k) => ({ key: k, score: tagScores[k] || 0 }))
+        .sort((a, b) => b.score - a.score);
 
-      let dominantFengshui = "背山面水";
-      let maxFs = -1;
-      fengshuiKeys.forEach((k) => {
-        const val = tagScores[k] || 0;
-        if (val > maxFs) {
-          maxFs = val;
-          dominantFengshui = k;
-        }
-      });
+      const dominantWuxing = wuxingRanking[0].key;
+      const secondaryWuxing = wuxingRanking[1].key;
+
+      const fsRanking = fengshuiKeys
+        .map((k) => ({ key: k, score: tagScores[k] || 0 }))
+        .sort((a, b) => b.score - a.score);
+      const dominantFengshui = fsRanking[0].key;
 
       const topTags = Object.entries(tagScores)
-        .filter(([k]) => !wuxingKeys.includes(k) && !fengshuiKeys.includes(k))
+        .filter(([k]) => !wuxingKeys.includes(k) && !fengshuiKeys.includes(k) && !wuchangKeys.includes(k))
         .sort((a, b) => b[1] - a[1])
         .slice(0, 6)
         .map(([k]) => k);
 
-      // 五维雷达分
-      const sumOf = (keys) => keys.reduce((acc, k) => acc + (tagScores[k] || 0), 0);
-      const rawRadar = [
-        sumOf(["宁静", "独处", "诗意", "水", "曲折"]),
-        sumOf(["秩序", "庄严", "计划", "金", "皇家", "围合"]),
-        sumOf(["山地", "森林", "湖泊", "河流", "木", "园林"]),
-        sumOf(["历史", "人文", "民俗", "佛教", "古城", "古村落", "土"]),
-        sumOf(["探索", "奇险", "远眺", "开放", "自由", "火", "沙漠"])
-      ];
-      const maxR = Math.max(...rawRadar, 1);
-      const radar = rawRadar.map((v) => Math.max(25, Math.round((v / maxR) * 95)));
+      // 五行气场雷达图（木、火、土、金、水）
+      const rawWx = wuxingKeys.map((k) => tagScores[k] || 0);
+      const maxWxVal = Math.max(...rawWx, 1);
+      const radar = rawWx.map((v) => Math.max(22, Math.round((v / maxWxVal) * 96)));
 
-      // 计算每座建筑的规则匹配度与可解释理由
+      // 计算每座建筑的规则匹配度（强化风水格局 + 五行生克权重）
+      const wxMeta = WUXING_META[dominantWuxing];
       const scored = BUILDINGS.map((b) => {
         const matched = [];
         let rawScore = 0;
         b.tags.forEach((t) => {
           if (tagScores[t]) {
-            rawScore += tagScores[t];
-            matched.push({ tag: t, weight: tagScores[t] });
+            const mult = fengshuiKeys.includes(t) ? 1.5 : (wuxingKeys.includes(t) ? 1.4 : 1);
+            const pts = Math.round(tagScores[t] * mult);
+            rawScore += pts;
+            matched.push({ tag: t, weight: pts });
           }
         });
+        // 五行相生加分（如水生木、土生金）
+        if (b.wuxing.includes(wxMeta.generatedBy)) {
+          rawScore += 3;
+          matched.push({ tag: `${wxMeta.generatedBy}生${dominantWuxing}`, weight: 3 });
+        }
         matched.sort((a, b2) => b2.weight - a.weight);
         return { ...b, rawScore, matched };
       });
@@ -1665,44 +1729,48 @@
 
       const ranked = scored
         .map((item) => {
-          const matchScore = Math.round(66 + ((item.rawScore - minRaw) / span) * 31);
-          const keyTags = item.matched
-            .filter((m) => !wuxingKeys.includes(m.tag) && !fengshuiKeys.includes(m.tag))
-            .slice(0, 3)
-            .map((m) => m.tag);
+          const matchScore = Math.round(68 + ((item.rawScore - minRaw) / span) * 29);
           const fsHits = item.matched.filter((m) => fengshuiKeys.includes(m.tag)).map((m) => m.tag);
-          const wxHit = item.wuxing.includes(dominantWuxing);
-          const reasonParts = [];
-          if (keyTags.length) {
-            reasonParts.push(`高度契合你在 25 题测试中呈现的「${keyTags.join("、")}」偏好`);
-          }
-          if (fsHits.length) {
-            reasonParts.push(`该建筑属「${item.fengshui.pattern}」，正契合你偏爱的「${fsHits.slice(0, 2).join("、")}」选址与空间格局`);
+          const keyTags = item.matched
+            .filter((m) => !wuxingKeys.includes(m.tag) && !fengshuiKeys.includes(m.tag) && !m.tag.includes("生"))
+            .slice(0, 2)
+            .map((m) => m.tag);
+
+          const hasDirectWx = item.wuxing.includes(dominantWuxing);
+          const hasNurturingWx = item.wuxing.includes(wxMeta.generatedBy);
+          let wxRelationText = `该建筑群五行属「${item.wuxing.join(" / ")}」`;
+          if (hasDirectWx && hasNurturingWx) {
+            wxRelationText += `，既与你的主导「${dominantWuxing}」同频，又得「${wxMeta.generatedBy}生${dominantWuxing}」之滋养`;
+          } else if (hasDirectWx) {
+            wxRelationText += `，与你的主导五行「${dominantWuxing}（${wxMeta.direction} · 主${wxMeta.virtue}）」直接共振`;
+          } else if (hasNurturingWx) {
+            wxRelationText += `，形成「${wxMeta.generatedBy}生${dominantWuxing}」的相生补益气场`;
           } else {
-            reasonParts.push(`其「${item.fengshui.pattern}」在选址气场上与你的空间直觉互补共鸣`);
+            wxRelationText += `，与你的次生五行「${secondaryWuxing}」形成气场互补`;
           }
-          if (wxHit) {
-            reasonParts.push(`五行意象亦呼应你的主导维度「${dominantWuxing}（${WUXING_META[dominantWuxing].keywords}）」`);
-          }
-          const fengshuiMatchNote = `${item.fengshui.siting} ${item.fengshui.spatialLogic}`;
+
+          const fsText = fsHits.length
+            ? `其「${item.fengshui.pattern}」精准命中你偏爱的「${fsHits.slice(0, 2).join("、")}」选址形势`
+            : `其「${item.fengshui.pattern}」能有效平衡你在测试中呈现的「${keyTags.join("、") || dominantFengshui}」空间诉求`;
+
           return {
             ...item,
             matchScore,
-            matchedNames: [...fsHits.slice(0, 1), ...keyTags].slice(0, 4),
-            reason: reasonParts.join("；") + "。",
-            fengshuiMatchNote
+            matchedNames: [...fsHits.slice(0, 2), ...item.wuxing.map((w) => `五行·${w}`), ...keyTags].slice(0, 4),
+            reason: `${fsText}；${wxRelationText}。`,
+            fengshuiMatchNote: `【山水选址】${item.fengshui.siting} 【气场调和】${item.fengshui.spatialLogic}`
           };
         })
         .sort((a, b) => b.rawScore - a.rawScore);
 
-      // 画像标题
-      const personaTitle = `${topTags[0] || "诗意"}${topTags[1] || "沉浸"}型 · 空间探索者`;
-      const personaDesc = `你在测试中更倾向于「${topTags.slice(0, 4).join("、")}」的空间与旅行体验。${WUXING_META[dominantWuxing].desc}`;
+      const personaTitle = `${wxMeta.title.split(" · ")[0]}行主${wxMeta.virtue} · ${FENGSHUI_META[dominantFengshui].title.split(" · ")[0]}型`;
+      const personaDesc = `${wxMeta.desc} 综合 20 题直觉推演，你的主导五行为「${dominantWuxing}」（辅以「${secondaryWuxing}」），最易与「${FENGSHUI_META[dominantFengshui].title}」产生深度共鸣。`;
 
       state.profile = {
         tagScores,
         topTags,
         dominantWuxing,
+        secondaryWuxing,
         dominantFengshui,
         personaTitle,
         personaDesc,
@@ -1729,26 +1797,59 @@
 
       const p = state.profile;
       const wxInfo = WUXING_META[p.dominantWuxing];
+      const secWxInfo = WUXING_META[p.secondaryWuxing];
       const fsInfo = FENGSHUI_META[p.dominantFengshui];
-      document.getElementById("wuxing-badge").textContent = `五行趣味倾向：${wxInfo.title}`;
+
+      document.getElementById("wuxing-badge").textContent = `主导五行：${wxInfo.title}（${wxInfo.direction} · ${wxInfo.color}色）`;
       document.getElementById("persona-title").textContent = p.personaTitle;
       document.getElementById("persona-desc").textContent = p.personaDesc;
-      document.getElementById("fengshui-pattern-title").textContent = `契合风水格局：${fsInfo.title}`;
+      document.getElementById("fengshui-pattern-title").textContent = `本命契合风水格局：${fsInfo.title}`;
       document.getElementById("fengshui-keywords").textContent = fsInfo.keywords;
       document.getElementById("fengshui-pattern-desc").textContent = fsInfo.desc;
+      document.getElementById("fengshui-elements-row").innerHTML = fsInfo.elements.map((el) => `
+        <div class="p-2.5 rounded-xl bg-white border border-[#DCE7E9]">
+          <div class="text-[11px] font-semibold text-[#B83B2A]">${el.label}</div>
+          <div class="text-xs text-[#1E242B] mt-0.5">${el.value}</div>
+        </div>
+      `).join("");
+
       document.getElementById("persona-tags").innerHTML = p.topTags
         .map((t) => `<span class="px-2.5 py-1 rounded-full bg-[#EDF3F4] text-[#2C4A52] text-xs font-medium"># ${t}</span>`)
         .join("");
 
-      // 雷达图
+      // 填充传统《五行对应表》专属卡片
+      document.getElementById("wuxing-balance-tip").textContent = `主导「${p.dominantWuxing}」· 辅气「${p.secondaryWuxing}」· 喜「${wxInfo.generatedBy}生${p.dominantWuxing}」滋养`;
+      document.getElementById("wuxing-table-title").textContent = `五行气场全维解析 · 主导「${p.dominantWuxing}」（${wxInfo.title.split(" · ")[1]}）`;
+      document.getElementById("wuxing-shengke-desc").textContent = `相生脉络：${wxInfo.generatedBy}生${p.dominantWuxing}（生扶气场） → ${p.dominantWuxing}生${wxInfo.generates}（外显表达）`;
+      document.getElementById("wuxing-secondary-badge").textContent = `次生辅气：${secWxInfo.title}`;
+
+      const corrItems = [
+        { k: "对应方位", v: wxInfo.direction },
+        { k: "五常心性", v: wxInfo.virtue },
+        { k: "对应颜色", v: wxInfo.color },
+        { k: "河图数字", v: wxInfo.numbers },
+        { k: "对应天干", v: wxInfo.tiangan },
+        { k: "对应地支", v: wxInfo.dizhi },
+        { k: "对应五脏", v: wxInfo.zang },
+        { k: "对应六腑", v: wxInfo.fu }
+      ];
+      document.getElementById("wuxing-correspondence-grid").innerHTML = corrItems.map((item) => `
+        <div class="p-2.5 rounded-xl bg-[#FAF8F3] border border-[#EAE4D7] text-center">
+          <div class="text-[11px] text-[#5A6570]">${item.k}</div>
+          <div class="font-serif-cn text-base font-bold text-[#2C4A52] mt-0.5">${item.v}</div>
+        </div>
+      `).join("");
+      document.getElementById("wuxing-fengshui-advice").innerHTML = `<strong class="text-[#B83B2A]">五行堪舆空间建议：</strong>${wxInfo.fengshuiAdvice}`;
+
+      // 五行气场雷达图
       const ctx = document.getElementById("radar-chart").getContext("2d");
       if (state.radarChart) state.radarChart.destroy();
       state.radarChart = new Chart(ctx, {
         type: "radar",
         data: {
-          labels: ["静谧诗意", "宏大秩序", "自然山水", "人文历史", "奇险远眺"],
+          labels: ["木（仁·东）", "火（礼·南）", "土（信·中）", "金（义·西）", "水（智·北）"],
           datasets: [{
-            label: "偏好强度",
+            label: "五行气场值",
             data: p.radar,
             backgroundColor: "rgba(184, 59, 42, 0.16)",
             borderColor: "#B83B2A",
@@ -1790,12 +1891,12 @@
           </div>
           <div class="md:col-span-3 p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-              <div class="text-xs font-semibold text-[#B83B2A]">为什么最推荐这座建筑？</div>
-              <p class="text-sm text-[#1E242B] leading-relaxed">${top1.reason}</p>
-              <div class="p-3 rounded-xl bg-[#F4F7F7] border border-[#D4E0E2] space-y-1">
-                <div class="text-[11px] font-semibold text-[#2C4A52]">风水结构解析 · ${top1.fengshui.pattern}</div>
-                <p class="text-xs text-[#5A6570] leading-relaxed">${top1.fengshuiMatchNote}</p>
+              <div class="text-xs font-semibold text-[#B83B2A]">最契合你的传统建筑风水格局 · 深度解析</div>
+              <div class="p-3.5 rounded-xl bg-[#F4F7F7] border border-[#C9D9DC] space-y-1.5">
+                <div class="font-serif-cn text-sm sm:text-base font-bold text-[#2C4A52]">格局：${top1.fengshui.pattern}</div>
+                <p class="text-xs sm:text-sm text-[#1E242B] leading-relaxed">${top1.fengshuiMatchNote}</p>
               </div>
+              <p class="text-xs sm:text-sm text-[#5A6570] leading-relaxed"><strong class="text-[#1E242B]">五行与格局契合点：</strong>${top1.reason}</p>
               <div class="flex flex-wrap gap-1.5 pt-1">
                 ${top1.matchedNames.map((t) => `<span class="px-2 py-0.5 rounded bg-[#FDF5F3] text-[#B83B2A] text-xs">命中：${t}</span>`).join("")}
               </div>
@@ -1850,7 +1951,7 @@
             ${top1.matched.map((m) => `<span class="px-2 py-1 rounded-md bg-white border border-[#F0D3CE] text-[#1E242B]">${m.tag} <strong class="text-[#B83B2A]">+${m.weight}</strong></span>`).join("")}
           </div>
           <p class="text-[11px] text-[#5A6570] pt-1 leading-relaxed">
-            匹配逻辑：汇总 25 题累计的用户标签向量，与 30 处建筑的标签库（含空间、环境、文化、五行与风水格局标签）逐项求交集加权得分，再线性映射为 66%–97% 匹配分。
+            匹配逻辑：汇总 20 题累计的性格五常、五行与风水格局权重，与 30 处古建筑群的风水标签库求交集加权（风水格局 ×1.5、五行 ×1.4，另含五行相生加分），线性映射为 68%–97% 匹配分。
           </p>
         </div>
       `;
@@ -2172,10 +2273,10 @@
 
       ctx.fillStyle = "#1E242B";
       ctx.font = "bold 30px serif";
-      ctx.fillText("筑境 · 性格与传统建筑风水匹配报告", 138, 100);
+      ctx.fillText("筑境 · 传统建筑风水格局与五行报告", 138, 100);
       ctx.fillStyle = "#5A6570";
       ctx.font = "18px sans-serif";
-      ctx.fillText("基于 25 题场景测试与 30 处中国代表性古建标签库", 138, 128);
+      ctx.fillText("基于 20 题性格直觉测试与 30 处古建风水格局库", 138, 128);
 
       // 画像主卡片
       ctx.fillStyle = "#FFFFFF";
@@ -2196,7 +2297,7 @@
       ctx.fillText(`契合风水格局：${fsInfo.title}`, 92, 294);
       ctx.fillStyle = "#8E6524";
       ctx.font = "18px sans-serif";
-      ctx.fillText(`五行趣味倾向：${wxInfo.title}（${wxInfo.keywords}）`, 92, 330);
+      ctx.fillText(`五行对应：${wxInfo.title} ｜ 方位:${wxInfo.direction} ｜ 五常:${wxInfo.virtue} ｜ 色:${wxInfo.color} ｜ 数:${wxInfo.numbers}`, 92, 330);
 
       ctx.fillStyle = "#5A6570";
       ctx.font = "17px sans-serif";
